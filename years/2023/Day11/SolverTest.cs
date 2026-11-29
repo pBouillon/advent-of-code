@@ -2,7 +2,7 @@
 
 namespace _2023.Day11;
 
-public class SolverTest : TestEngine<Solver, Image, long>
+public class SolverTest : TestEngine<Solver202311, Image, long>
 {
     private readonly string[] _rawImage = [
         "...#......",

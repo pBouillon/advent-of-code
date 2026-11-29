@@ -1,6 +1,6 @@
 ﻿namespace _2021.Day09;
 
-public class SolverTest : TestEngine<Solver, int[][], long>
+public class SolverTest : TestEngine<Solver202109, int[][], long>
 {
     private readonly int[][] _area =
     [
@@ -13,7 +13,6 @@ public class SolverTest : TestEngine<Solver, int[][], long>
 
     public override Puzzle PartOne => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = _area,
@@ -24,7 +23,6 @@ public class SolverTest : TestEngine<Solver, int[][], long>
 
     public override Puzzle PartTwo => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = _area,

@@ -1,6 +1,6 @@
 ﻿namespace _2021.Day04;
 
-public class SolverTest : TestEngine<Solver, (IEnumerable<int>, BingoGrid[]), int>
+public class SolverTest : TestEngine<Solver202104, (IEnumerable<int>, BingoGrid[]), int>
 {
     private readonly int[] _drawn =
     [
@@ -40,7 +40,6 @@ public class SolverTest : TestEngine<Solver, (IEnumerable<int>, BingoGrid[]), in
 
     public override Puzzle PartOne => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = (_drawn, _grids),
@@ -51,7 +50,6 @@ public class SolverTest : TestEngine<Solver, (IEnumerable<int>, BingoGrid[]), in
 
     public override Puzzle PartTwo => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = (_drawn, _grids),

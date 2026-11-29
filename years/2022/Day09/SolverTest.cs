@@ -1,6 +1,6 @@
 ﻿namespace _2022.Day09;
 
-public class SolverTest : TestEngine<Solver, IEnumerable<Motion>, int>
+public class SolverTest : TestEngine<Solver202209, IEnumerable<Motion>, int>
 {
     private readonly Motion[] _motions =
     [
@@ -16,7 +16,6 @@ public class SolverTest : TestEngine<Solver, IEnumerable<Motion>, int>
 
     public override Puzzle PartOne => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = _motions,
@@ -27,7 +26,6 @@ public class SolverTest : TestEngine<Solver, IEnumerable<Motion>, int>
 
     public override Puzzle PartTwo => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = _motions,

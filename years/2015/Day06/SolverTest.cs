@@ -1,6 +1,6 @@
 ﻿namespace _2015.Day06;
 
-public class SolverTest : TestEngine<Solver, Command[], long>
+public class SolverTest : TestEngine<Solver201506, Command[], long>
 {
     private readonly Command[] _commands =
     [
@@ -9,7 +9,6 @@ public class SolverTest : TestEngine<Solver, Command[], long>
 
     public override Puzzle PartOne => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = _commands,
@@ -20,7 +19,6 @@ public class SolverTest : TestEngine<Solver, Command[], long>
 
     public override Puzzle PartTwo => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = _commands,

@@ -1,10 +1,9 @@
 ﻿namespace _2015.Day02;
 
-public class SolverTest : TestEngine<Solver, IEnumerable<Dimension>, int>
+public class SolverTest : TestEngine<Solver201502, IEnumerable<Dimension>, int>
 {
     public override Puzzle PartOne => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = new[] { new Dimension(2, 3, 4) },
@@ -15,7 +14,6 @@ public class SolverTest : TestEngine<Solver, IEnumerable<Dimension>, int>
 
     public override Puzzle PartTwo => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = new[] { new Dimension(1, 1, 10) },

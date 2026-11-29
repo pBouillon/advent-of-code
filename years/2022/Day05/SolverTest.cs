@@ -1,6 +1,6 @@
 ﻿namespace _2022.Day05;
 
-public class SolverTest : TestEngine<Solver, CraneOrdering, string>
+public class SolverTest : TestEngine<Solver202205, CraneOrdering, string>
 {
 #pragma warning disable IDE0051 // Remove unused private members
     private const string rawInput = @"
@@ -33,7 +33,6 @@ public class SolverTest : TestEngine<Solver, CraneOrdering, string>
 
     public override Puzzle PartOne => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = new CraneOrdering(_stacks, _operations),
@@ -44,7 +43,6 @@ public class SolverTest : TestEngine<Solver, CraneOrdering, string>
 
     public override Puzzle PartTwo => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = new CraneOrdering(_stacks, _operations),

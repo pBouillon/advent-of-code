@@ -1,6 +1,6 @@
 ﻿namespace _2022.Day13;
 
-public class SolverTest : TestEngine<Solver, IEnumerable<Packet>, int>
+public class SolverTest : TestEngine<Solver202213, IEnumerable<Packet>, int>
 {
     private readonly string[] _raw =
     [
@@ -28,11 +28,10 @@ public class SolverTest : TestEngine<Solver, IEnumerable<Packet>, int>
         "[1,[2,[3,[4,[5,6,0]]]],8,9]",
     ];
 
-    private IEnumerable<Packet> Input => new Solver().ParseInput(_raw);
+    private IEnumerable<Packet> Input => new Solver202213().ParseInput(_raw);
 
     public override Puzzle PartOne => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = Input,
@@ -43,7 +42,6 @@ public class SolverTest : TestEngine<Solver, IEnumerable<Packet>, int>
 
     public override Puzzle PartTwo => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = Input,

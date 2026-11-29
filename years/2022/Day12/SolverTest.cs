@@ -1,6 +1,6 @@
 ﻿namespace _2022.Day12;
 
-public class SolverTest : TestEngine<Solver, ElevationMap, int>
+public class SolverTest : TestEngine<Solver202212, ElevationMap, int>
 {
     private readonly string[] _rawInput =
     [
@@ -12,11 +12,10 @@ public class SolverTest : TestEngine<Solver, ElevationMap, int>
     ];
 
     private ElevationMap Map
-        => new Solver().ParseInput(_rawInput);
+        => new Solver202212().ParseInput(_rawInput);
 
     public override Puzzle PartOne => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = Map,
@@ -27,7 +26,6 @@ public class SolverTest : TestEngine<Solver, ElevationMap, int>
 
     public override Puzzle PartTwo => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = Map,

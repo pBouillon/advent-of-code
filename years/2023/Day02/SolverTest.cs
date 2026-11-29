@@ -1,6 +1,6 @@
 ﻿namespace _2023.Day02;
 
-public class SolverTest : TestEngine<Solver, Game[], long>
+public class SolverTest : TestEngine<Solver202302, Game[], long>
 {
     public override Puzzle PartOne => new()
     {

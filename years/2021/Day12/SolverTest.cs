@@ -1,6 +1,6 @@
 ﻿namespace _2021.Day12;
 
-public class SolverTest : TestEngine<Solver, Dictionary<string, List<string>>, int>
+public class SolverTest : TestEngine<Solver202112, Dictionary<string, List<string>>, int>
 {
     private readonly Dictionary<string, List<string>> _map = new()
     {
@@ -14,7 +14,6 @@ public class SolverTest : TestEngine<Solver, Dictionary<string, List<string>>, i
 
     public override Puzzle PartOne => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = _map,
@@ -25,7 +24,6 @@ public class SolverTest : TestEngine<Solver, Dictionary<string, List<string>>, i
 
     public override Puzzle PartTwo => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = _map,

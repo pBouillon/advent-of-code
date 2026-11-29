@@ -1,6 +1,6 @@
 ﻿namespace _2022.Day11;
 
-public class SolverTest : TestEngine<Solver, Monkeys, ulong>
+public class SolverTest : TestEngine<Solver202211, Monkeys, ulong>
 {
     private const ulong MonkeyDivider = 23 * 19 * 13 * 17;
 
@@ -41,7 +41,6 @@ public class SolverTest : TestEngine<Solver, Monkeys, ulong>
 
     public override Puzzle PartOne => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = GetMonkeys(),
@@ -52,7 +51,6 @@ public class SolverTest : TestEngine<Solver, Monkeys, ulong>
 
     public override Puzzle PartTwo => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = GetMonkeys(),

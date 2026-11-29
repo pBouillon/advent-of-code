@@ -1,6 +1,6 @@
 ﻿namespace _2021.Day14;
 
-public class SolverTest : TestEngine<Solver, (string, Dictionary<string, string>), long>
+public class SolverTest : TestEngine<Solver202114, (string, Dictionary<string, string>), long>
 {
     private readonly Dictionary<string, string> _insertions = new Dictionary<string, string>
     {
@@ -24,7 +24,6 @@ public class SolverTest : TestEngine<Solver, (string, Dictionary<string, string>
 
     public override Puzzle PartOne => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = ("NNCB", _insertions),
@@ -35,7 +34,6 @@ public class SolverTest : TestEngine<Solver, (string, Dictionary<string, string>
 
     public override Puzzle PartTwo => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = ("NNCB", _insertions),

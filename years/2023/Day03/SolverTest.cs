@@ -2,7 +2,7 @@
 
 namespace _2023.Day03;
 
-public class SolverTest : TestEngine<Solver, EngineSchematic, long>
+public class SolverTest : TestEngine<Solver202303, EngineSchematic, long>
 {
     public override Puzzle PartOne => new()
     {

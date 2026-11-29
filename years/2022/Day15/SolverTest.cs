@@ -1,6 +1,6 @@
 ﻿namespace _2022.Day15;
 
-public class SolverTest : TestEngine<Solver, Cave, long>
+public class SolverTest : TestEngine<Solver202215, Cave, long>
 {
     private readonly IEnumerable<string> _rawInput = new[]
     {
@@ -22,10 +22,9 @@ public class SolverTest : TestEngine<Solver, Cave, long>
 
     public override Puzzle PartOne => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
-            Input = new Solver().ParseInput(_rawInput),
+            Input = new Solver202215().ParseInput(_rawInput),
             // The solver will run for y = 2_000_000 which makes 0 with the example
             Result = 0,
         },
@@ -34,10 +33,9 @@ public class SolverTest : TestEngine<Solver, Cave, long>
 
     public override Puzzle PartTwo => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
-            Input = new Solver().ParseInput(_rawInput),
+            Input = new Solver202215().ParseInput(_rawInput),
             Result = 56000011,
         },
         Solution = 0,

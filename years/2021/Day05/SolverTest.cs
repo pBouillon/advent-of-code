@@ -1,6 +1,6 @@
 ﻿namespace _2021.Day05;
 
-public class SolverTest : TestEngine<Solver, IEnumerable<Range>, int>
+public class SolverTest : TestEngine<Solver202105, IEnumerable<Range>, int>
 {
     private readonly Range[] _ranges =
     [
@@ -18,7 +18,6 @@ public class SolverTest : TestEngine<Solver, IEnumerable<Range>, int>
 
     public override Puzzle PartOne => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = _ranges,
@@ -29,7 +28,6 @@ public class SolverTest : TestEngine<Solver, IEnumerable<Range>, int>
 
     public override Puzzle PartTwo => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = _ranges,

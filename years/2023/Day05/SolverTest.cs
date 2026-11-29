@@ -1,6 +1,6 @@
 ﻿namespace _2023.Day05;
 
-public class SolverTest : TestEngine<Solver, Almanac, long>
+public class SolverTest : TestEngine<Solver202305, Almanac, long>
 {
     public override Puzzle PartOne => new()
     {
@@ -105,7 +105,6 @@ public class SolverTest : TestEngine<Solver, Almanac, long>
 
     public override Puzzle PartTwo => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = new Almanac

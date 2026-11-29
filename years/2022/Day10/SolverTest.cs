@@ -1,6 +1,6 @@
 ﻿namespace _2022.Day10;
 
-public class SolverTest : TestEngine<Solver, IEnumerable<Instruction>, string>
+public class SolverTest : TestEngine<Solver202210, IEnumerable<Instruction>, string>
 {
     private static readonly IEnumerable<Instruction> _instructions = new Instruction[]
     {
@@ -154,10 +154,9 @@ public class SolverTest : TestEngine<Solver, IEnumerable<Instruction>, string>
 
     public override Puzzle PartOne => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
-            Input = Solver.WithCycles(_instructions),
+            Input = Solver202210.WithCycles(_instructions),
             Result = "13140",
         },
         Solution = "13760",
@@ -165,10 +164,9 @@ public class SolverTest : TestEngine<Solver, IEnumerable<Instruction>, string>
 
     public override Puzzle PartTwo => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
-            Input = Solver.WithCycles(_instructions),
+            Input = Solver202210.WithCycles(_instructions),
             Result = "##..##..##..##..##..##..##..##..##..##..\n###...###...###...###...###...###...###.\n####....####....####....####....####....\n#####.....#####.....#####.....#####.....\n######......######......######......####\n#######.......#######.......#######.....",
         },
 

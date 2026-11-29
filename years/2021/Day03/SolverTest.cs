@@ -1,10 +1,9 @@
 ﻿namespace _2021.Day03;
 
-public class SolverTest : TestEngine<Solver, string[], int>
+public class SolverTest : TestEngine<Solver202103, string[], int>
 {
     public override Puzzle PartOne => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input =
@@ -29,7 +28,6 @@ public class SolverTest : TestEngine<Solver, string[], int>
 
     public override Puzzle PartTwo => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input =

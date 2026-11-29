@@ -1,6 +1,6 @@
 ﻿namespace _2022.Day07;
 
-public class SolverTest : TestEngine<Solver, Directory, long>
+public class SolverTest : TestEngine<Solver202207, Directory, long>
 {
     private readonly Dictionary<string, Directory> _directories = new()
     {
@@ -79,7 +79,6 @@ public class SolverTest : TestEngine<Solver, Directory, long>
 
     public override Puzzle PartOne => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = GetInput(),
@@ -90,7 +89,6 @@ public class SolverTest : TestEngine<Solver, Directory, long>
 
     public override Puzzle PartTwo => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = GetInput(),

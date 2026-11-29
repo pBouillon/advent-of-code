@@ -1,6 +1,6 @@
 ﻿namespace _2021.Day11;
 
-public class SolverTest : TestEngine<Solver, Dictionary<Coordinate, int>, int>
+public class SolverTest : TestEngine<Solver202111, Dictionary<Coordinate, int>, int>
 {
     private static Dictionary<Coordinate, int> GetOctopuses()
     {
@@ -27,7 +27,6 @@ public class SolverTest : TestEngine<Solver, Dictionary<Coordinate, int>, int>
 
     public override Puzzle PartOne => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = GetOctopuses(),
@@ -38,7 +37,6 @@ public class SolverTest : TestEngine<Solver, Dictionary<Coordinate, int>, int>
 
     public override Puzzle PartTwo => new()
     {
-        ShouldSkipTests = true,
         Example = new()
         {
             Input = GetOctopuses(),
