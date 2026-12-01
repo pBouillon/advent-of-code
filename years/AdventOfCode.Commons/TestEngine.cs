@@ -99,7 +99,7 @@ public abstract partial class TestEngine<TSolver, TInput, TResult>
 
         Assert.Fail(
             Prefixed(
-                $"Your solution is {result}."
+                $"Your solution is {result}. "
                 + "If this is the correct answer, set it with WithTheActualSolutionBeing({result})"));
     }
 
