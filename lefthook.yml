@@ -1,0 +1,6 @@
+pre-commit:
+  commands:
+    csharpier:
+      glob: "*.cs"
+      run: dotnet csharpier format {staged_files}
+      stage_fixed: true
