@@ -2,8 +2,8 @@
 
 public record Coordinate(int X, int Y)
 {
-    public IEnumerable<Coordinate> GetNeighbors()
-        => new[]
+    public IEnumerable<Coordinate> GetNeighbors() =>
+        new[]
         {
             new Coordinate(X - 1, Y),
             new Coordinate(X + 1, Y),
@@ -12,8 +12,7 @@ public record Coordinate(int X, int Y)
         };
 }
 
-public class Solver202115()
-    : Solver<int[][], long>(year: 2021, day: 15)
+public class Solver202115() : Solver<int[][], long>(year: 2021, day: 15)
 {
     public static int[][] GetExtendedMap(int[][] map, int magnitude = 5)
     {
@@ -46,8 +45,11 @@ public class Solver202115()
         var cost = new Dictionary<Coordinate, long>(
             from y in Enumerable.Range(0, map.Length)
             from x in Enumerable.Range(0, map[0].Length)
-            select new KeyValuePair<Coordinate, long>(new Coordinate(x, y), long.MaxValue))
-        { [source] = 0 };
+            select new KeyValuePair<Coordinate, long>(new Coordinate(x, y), long.MaxValue)
+        )
+        {
+            [source] = 0,
+        };
 
         // Keep track of the opened nodes, with the less costly ones at the top
         var opened = new PriorityQueue<Coordinate, long>();
@@ -59,12 +61,16 @@ public class Solver202115()
             var current = opened.Dequeue();
 
             // If the goal is reached, return the total cost
-            if (current == target) return cost[target];
+            if (current == target)
+                return cost[target];
 
             // Add all the viable neighbors to the opened nodes
-            current.GetNeighbors()
-                .Where(neighbor => cost.ContainsKey(neighbor)
-                    && cost[neighbor] > cost[current] + map[neighbor.X][neighbor.Y])
+            current
+                .GetNeighbors()
+                .Where(neighbor =>
+                    cost.ContainsKey(neighbor)
+                    && cost[neighbor] > cost[current] + map[neighbor.X][neighbor.Y]
+                )
                 .ToList()
                 .ForEach(neighbor =>
                 {
@@ -98,8 +104,6 @@ public class Solver202115()
         return GetShortestPathCost(extended, start, goal);
     }
 
-    public override int[][] ParseInput(IEnumerable<string> input)
-        => input
-            .Select(line => line.Select(x => x - '0').ToArray())
-            .ToArray();
+    public override int[][] ParseInput(IEnumerable<string> input) =>
+        input.Select(line => line.Select(x => x - '0').ToArray()).ToArray();
 }

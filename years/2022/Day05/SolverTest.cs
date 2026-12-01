@@ -3,7 +3,8 @@
 public class SolverTest : TestEngine<Solver202205, CraneOrdering, string>
 {
 #pragma warning disable IDE0051 // Remove unused private members
-    private const string rawInput = @"
+    private const string rawInput =
+        @"
             [D]    
         [N] [C]    
         [Z] [M] [P]
@@ -14,14 +15,16 @@ public class SolverTest : TestEngine<Solver202205, CraneOrdering, string>
         move 2 from 2 to 1
         move 1 from 1 to 2"
 #pragma warning restore IDE0051 // Remove unused private members
-;
+    ;
 
-    private readonly CratesStack _stacks = new(new Dictionary<int, string>()
-    {
-        { 1, "ZN" },
-        { 2, "MCD" },
-        { 3, "P" },
-    });
+    private readonly CratesStack _stacks = new(
+        new Dictionary<int, string>()
+        {
+            { 1, "ZN" },
+            { 2, "MCD" },
+            { 3, "P" },
+        }
+    );
 
     private readonly CraneOperation[] _operations =
     [
@@ -31,23 +34,17 @@ public class SolverTest : TestEngine<Solver202205, CraneOrdering, string>
         new(1, 1, 2),
     ];
 
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = new CraneOrdering(_stacks, _operations),
-            Result = "CMZ",
-        },
-        Solution = "FRDSQRRCD",
-    };
+            Example = new() { Input = new CraneOrdering(_stacks, _operations), Result = "CMZ" },
+            Solution = "FRDSQRRCD",
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = new CraneOrdering(_stacks, _operations),
-            Result = "MCD",
-        },
-        Solution = "HRFTQVWNN",
-    };
+            Example = new() { Input = new CraneOrdering(_stacks, _operations), Result = "MCD" },
+            Solution = "HRFTQVWNN",
+        };
 }

@@ -33,8 +33,7 @@ internal static class UserAgentResolver
     /// <summary>
     /// Returns the <c>User-Agent</c>, resolving it on first use.
     /// </summary>
-    public static string Resolve()
-        => Cached.Value;
+    public static string Resolve() => Cached.Value;
 
     /// <summary>
     /// Builds a <c>User-Agent</c> from the first usable source, using "unknown" if none is.
@@ -42,9 +41,7 @@ internal static class UserAgentResolver
     /// </summary>
     internal static string Resolve(IEnumerable<Func<string?>> contactSources)
     {
-        var contact = contactSources
-            .Select(Attempt)
-            .FirstOrDefault(value => value is not null);
+        var contact = contactSources.Select(Attempt).FirstOrDefault(value => value is not null);
 
         return $"{ToolName} by {contact ?? "unknown"}";
     }
@@ -69,13 +66,15 @@ internal static class UserAgentResolver
     /// </summary>
     private static string? ToHeaderSafe(string? value)
     {
-        if (string.IsNullOrWhiteSpace(value)) return null;
+        if (string.IsNullOrWhiteSpace(value))
+            return null;
 
         var builder = new StringBuilder();
 
         foreach (var character in value.Normalize(NormalizationForm.FormD))
         {
-            if (character is >= ' ' and <= '~') builder.Append(character);
+            if (character is >= ' ' and <= '~')
+                builder.Append(character);
         }
 
         var result = builder.ToString().Trim();

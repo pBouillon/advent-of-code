@@ -60,23 +60,25 @@ public readonly record struct Coordinate(int X, int Y)
     /// The four diagonal neighbors of this coordinate.
     /// A new array is created on each access.
     /// </summary>
-    public Coordinate[] DiagonalNeighbors => [
-        new Coordinate(X - 1, Y - 1),
-        new Coordinate(X - 1, Y + 1),
-        new Coordinate(X + 1, Y - 1),
-        new Coordinate(X + 1, Y + 1),
-    ];
+    public Coordinate[] DiagonalNeighbors =>
+        [
+            new Coordinate(X - 1, Y - 1),
+            new Coordinate(X - 1, Y + 1),
+            new Coordinate(X + 1, Y - 1),
+            new Coordinate(X + 1, Y + 1),
+        ];
 
     /// <summary>
     /// The four orthogonal neighbors of this coordinate.
     /// A new array is created on each access.
     /// </summary>
-    public Coordinate[] Neighbors => [
-        new Coordinate(X - 1, Y),
-        new Coordinate(X + 1, Y),
-        new Coordinate(X, Y - 1),
-        new Coordinate(X, Y + 1),
-    ];
+    public Coordinate[] Neighbors =>
+        [
+            new Coordinate(X - 1, Y),
+            new Coordinate(X + 1, Y),
+            new Coordinate(X, Y - 1),
+            new Coordinate(X, Y + 1),
+        ];
 
     /// <summary>
     /// Returns the coordinate reached by moving one step in a direction.
@@ -84,8 +86,8 @@ public readonly record struct Coordinate(int X, int Y)
     /// <exception cref="ArgumentOutOfRangeException">
     /// The direction is not one of the supported cardinals or diagonals
     /// </exception>
-    public Coordinate MovedToThe(Direction direction)
-        => direction switch
+    public Coordinate MovedToThe(Direction direction) =>
+        direction switch
         {
             // Cardinal
             Direction.Right => this with { X = X + 1 },
@@ -100,24 +102,24 @@ public readonly record struct Coordinate(int X, int Y)
             Direction.DownLeft => this with { X = X - 1, Y = Y + 1 },
 
             _ => throw new ArgumentOutOfRangeException(
-                nameof(direction), direction, "Unknown direction"),
+                nameof(direction),
+                direction,
+                "Unknown direction"
+            ),
         };
 
     /// <summary>
     /// Tells whether a coordinate is one of the eight cells around this one.
     /// A coordinate is not adjacent to itself.
     /// </summary>
-    public bool IsAdjacentTo(Coordinate coordinate)
-        => this != coordinate
-            && Math.Abs(coordinate.X - X) <= 1
-            && Math.Abs(coordinate.Y - Y) <= 1;
+    public bool IsAdjacentTo(Coordinate coordinate) =>
+        this != coordinate && Math.Abs(coordinate.X - X) <= 1 && Math.Abs(coordinate.Y - Y) <= 1;
 
     /// <summary>
     /// Returns the Manhattan distance between this coordinate and another.
     /// </summary>
-    public long ManhattanDistanceTo(Coordinate coordinate)
-        => Math.Abs((long)coordinate.X - X) + Math.Abs((long)coordinate.Y - Y);
+    public long ManhattanDistanceTo(Coordinate coordinate) =>
+        Math.Abs((long)coordinate.X - X) + Math.Abs((long)coordinate.Y - Y);
 
-    public override string ToString()
-        => $"({X}, {Y})";
+    public override string ToString() => $"({X}, {Y})";
 }

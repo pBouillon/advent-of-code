@@ -2,20 +2,17 @@
 
 namespace _2023.Day09;
 
-public class Solver202309()
-    : Solver<Report, long>(year: 2023, day: 09)
+public class Solver202309() : Solver<Report, long>(year: 2023, day: 09)
 {
-    public override long PartOne(Report input)
-        => input.Histories.Sum(history => history.LastPrediction);
+    public override long PartOne(Report input) =>
+        input.Histories.Sum(history => history.LastPrediction);
 
-    public override long PartTwo(Report input)
-        => input.Histories.Sum(history => history.FirstPrediction);
+    public override long PartTwo(Report input) =>
+        input.Histories.Sum(history => history.FirstPrediction);
 
     public override Report ParseInput(IEnumerable<string> input)
     {
-        var histories = input
-            .Select(line => new History(line.AsLongArray()))
-            .ToArray();
+        var histories = input.Select(line => new History(line.AsLongArray())).ToArray();
 
         return new Report(histories);
     }
@@ -41,9 +38,7 @@ public class History(long[] measures)
         {
             predicted += measures[^1];
 
-            measures = measures.Zip(measures.Skip(1))
-                .Select((a) => a.Second - a.First)
-                .ToArray();
+            measures = measures.Zip(measures.Skip(1)).Select((a) => a.Second - a.First).ToArray();
         }
 
         return predicted;

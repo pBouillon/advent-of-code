@@ -2,13 +2,9 @@
 
 public record Dimension(int Length, int Width, int Height)
 {
-    public int CubicFeetVolume
-        => Length * Width * Height;
+    public int CubicFeetVolume => Length * Width * Height;
 
-    public int Volume
-        => 2 * Length * Width
-            + 2 * Width * Height
-            + 2 * Height * Length;
+    public int Volume => 2 * Length * Width + 2 * Width * Height + 2 * Height * Length;
 
     public int ComputeSmallestArea()
     {
@@ -27,24 +23,19 @@ public record Dimension(int Length, int Width, int Height)
     }
 }
 
-public class Solver201502()
-    : Solver<IEnumerable<Dimension>, int>(year: 2015, day: 02)
+public class Solver201502() : Solver<IEnumerable<Dimension>, int>(year: 2015, day: 02)
 {
-    public override int PartOne(IEnumerable<Dimension> input)
-        => input.Sum(dimension => dimension.Volume + dimension.ComputeSmallestArea());
+    public override int PartOne(IEnumerable<Dimension> input) =>
+        input.Sum(dimension => dimension.Volume + dimension.ComputeSmallestArea());
 
+    public override int PartTwo(IEnumerable<Dimension> input) =>
+        input.Sum(dimension => dimension.CubicFeetVolume + dimension.ComputeSmallestPerimeter());
 
-    public override int PartTwo(IEnumerable<Dimension> input)
-        => input.Sum(dimension => dimension.CubicFeetVolume + dimension.ComputeSmallestPerimeter());
+    public override IEnumerable<Dimension> ParseInput(IEnumerable<string> input) =>
+        input.Select(line =>
+        {
+            var split = line.Split('x').Select(int.Parse).ToArray();
 
-    public override IEnumerable<Dimension> ParseInput(IEnumerable<string> input)
-        => input.Select(line =>
-            {
-                var split = line
-                    .Split('x')
-                    .Select(int.Parse)
-                    .ToArray();
-
-                return new Dimension(split[0], split[1], split[2]);
-            });
+            return new Dimension(split[0], split[1], split[2]);
+        });
 }

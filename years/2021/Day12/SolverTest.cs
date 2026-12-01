@@ -12,23 +12,17 @@ public class SolverTest : TestEngine<Solver202112, Dictionary<string, List<strin
         ["end"] = new List<string> { "A", "b" },
     };
 
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = _map,
-            Result = 10,
-        },
-        Solution = 4104,
-    };
+            Example = new() { Input = _map, Result = 10 },
+            Solution = 4104,
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = _map,
-            Result = 36,
-        },
-        Solution = 119760,
-    };
+            Example = new() { Input = _map, Result = 36 },
+            Solution = 119760,
+        };
 }

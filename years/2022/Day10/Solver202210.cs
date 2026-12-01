@@ -31,9 +31,7 @@ public class CathodeRayTube
     {
         var isPixelDranOnSprite = Math.Abs(CurrentPixelPosition - SpritePosition) <= 1;
 
-        var pixel = isPixelDranOnSprite
-            ? Pixel.LIT
-            : Pixel.DARK;
+        var pixel = isPixelDranOnSprite ? Pixel.LIT : Pixel.DARK;
 
         _pixelsDrawn.Append(pixel);
 
@@ -50,8 +48,7 @@ public class CathodeRayTube
         }
     }
 
-    public void MoveSpriteTo(int pixelsIndex)
-        => SpritePosition = pixelsIndex;
+    public void MoveSpriteTo(int pixelsIndex) => SpritePosition = pixelsIndex;
 
     public IEnumerable<string> GetCurrentLines() => _drawnLines;
 }
@@ -93,12 +90,10 @@ public class Device
         }
     }
 
-    public string GetScreenDisplay()
-        => string.Join("\n", _crt.GetCurrentLines());
+    public string GetScreenDisplay() => string.Join("\n", _crt.GetCurrentLines());
 }
 
-public class Solver202210()
-    : Solver<IEnumerable<Instruction>, string>(year: 2022, day: 10)
+public class Solver202210() : Solver<IEnumerable<Instruction>, string>(year: 2022, day: 10)
 {
     public override string PartOne(IEnumerable<Instruction> input)
     {
@@ -141,29 +136,32 @@ public class Solver202210()
             device.Cycle();
         }
 
-        return device.GetScreenDisplay(); ;
+        return device.GetScreenDisplay();
+        ;
     }
 
     public override IEnumerable<Instruction> ParseInput(IEnumerable<string> input)
     {
-        var instructions = input.Select(instruction => (Instruction)(instruction.StartsWith("noop")
-                ? new NoopInstruction()
-                : new AddxInstruction(int.Parse(instruction.Split(" ")[1]))));
+        var instructions = input.Select(instruction =>
+            (Instruction)(
+                instruction.StartsWith("noop")
+                    ? new NoopInstruction()
+                    : new AddxInstruction(int.Parse(instruction.Split(" ")[1]))
+            )
+        );
 
         return WithCycles(instructions);
     }
 
-    public static IEnumerable<Instruction> WithCycles(IEnumerable<Instruction> instructions)
-        => instructions.SelectMany(instruction => instruction switch
-        {
-            AddxInstruction addx => new Instruction[]
+    public static IEnumerable<Instruction> WithCycles(IEnumerable<Instruction> instructions) =>
+        instructions.SelectMany(instruction =>
+            instruction switch
             {
-                new NoopInstruction(),
-                addx,
-            },
+                AddxInstruction addx => new Instruction[] { new NoopInstruction(), addx },
 
-            NoopInstruction noop => new[] { noop },
+                NoopInstruction noop => new[] { noop },
 
-            _ => throw new UnreachableException(),
-        });
+                _ => throw new UnreachableException(),
+            }
+        );
 }

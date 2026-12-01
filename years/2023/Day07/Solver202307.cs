@@ -1,22 +1,21 @@
 ﻿namespace _2023.Day07;
 
-public class Solver202307()
-    : Solver<Hand[], long>(year: 2023, day: 07)
+public class Solver202307() : Solver<Hand[], long>(year: 2023, day: 07)
 {
-    public override long PartOne(Hand[] hands)
-        => hands
+    public override long PartOne(Hand[] hands) =>
+        hands
             .OrderBy(hand => hand, new HandComparer())
             .Select((hand, rank) => hand.Bid * (rank + 1))
             .Sum();
 
-    public override long PartTwo(Hand[] hands)
-        => hands
+    public override long PartTwo(Hand[] hands) =>
+        hands
             .OrderBy(hand => hand, new HandWithJokerComparer())
             .Select((hand, rank) => hand.Bid * (rank + 1))
             .Sum();
 
-    public override Hand[] ParseInput(IEnumerable<string> input)
-        => input
+    public override Hand[] ParseInput(IEnumerable<string> input) =>
+        input
             .Select(line =>
             {
                 var parts = line.Split(' ');
@@ -29,12 +28,13 @@ public class HandComparer : IComparer<Hand>
 {
     public int Compare(Hand? x, Hand? y)
     {
-        var strengthDifference = GetHandType(y!)
-            .CompareTo(GetHandType(x!));
+        var strengthDifference = GetHandType(y!).CompareTo(GetHandType(x!));
 
-        if (strengthDifference != 0) return strengthDifference;
+        if (strengthDifference != 0)
+            return strengthDifference;
 
-        return x!.Cards.Select(CardValue)
+        return x!
+            .Cards.Select(CardValue)
             .Zip(y!.Cards.Select(CardValue))
             .Select((values) => values.First - values.Second)
             .FirstOrDefault(diff => diff != 0);
@@ -42,8 +42,8 @@ public class HandComparer : IComparer<Hand>
 
     private static HandType GetHandType(Hand hand)
     {
-        var cardFrequency = hand.Cards
-            .GroupBy(card => card)
+        var cardFrequency = hand
+            .Cards.GroupBy(card => card)
             .Select(group => group.Count())
             .OrderByDescending(card => card)
             .ToArray();
@@ -56,12 +56,12 @@ public class HandComparer : IComparer<Hand>
             [3, 1, 1] => HandType.ThreeOfAKind,
             [2, 2, 1] => HandType.TwoPair,
             [2, 1, 1, 1] => HandType.OnePair,
-            _ => HandType.HighCard
+            _ => HandType.HighCard,
         };
     }
 
-    private int CardValue(char card)
-        => card switch
+    private int CardValue(char card) =>
+        card switch
         {
             'A' => 14,
             'K' => 13,
@@ -77,12 +77,13 @@ public class HandWithJokerComparer : IComparer<Hand>
 {
     public int Compare(Hand? x, Hand? y)
     {
-        var strengthDifference = GetHandType(y!)
-            .CompareTo(GetHandType(x!));
+        var strengthDifference = GetHandType(y!).CompareTo(GetHandType(x!));
 
-        if (strengthDifference != 0) return strengthDifference;
+        if (strengthDifference != 0)
+            return strengthDifference;
 
-        return x!.Cards.Select(CardValue)
+        return x!
+            .Cards.Select(CardValue)
             .Zip(y!.Cards.Select(CardValue))
             .Select((values) => values.First - values.Second)
             .FirstOrDefault(diff => diff != 0);
@@ -91,10 +92,11 @@ public class HandWithJokerComparer : IComparer<Hand>
     private static HandType GetHandType(Hand hand)
     {
         var jokersCount = hand.Cards.Count(card => card == 'J');
-        if (jokersCount == 5) return HandType.FiveOfAKind;
+        if (jokersCount == 5)
+            return HandType.FiveOfAKind;
 
-        var cardFrequency = hand.Cards
-            .Where(card => card != 'J')
+        var cardFrequency = hand
+            .Cards.Where(card => card != 'J')
             .GroupBy(card => card)
             .Select(group => group.Count())
             .OrderByDescending(card => card)
@@ -110,12 +112,12 @@ public class HandWithJokerComparer : IComparer<Hand>
             [3, 1, 1] => HandType.ThreeOfAKind,
             [2, 2, 1] => HandType.TwoPair,
             [2, 1, 1, 1] => HandType.OnePair,
-            _ => HandType.HighCard
+            _ => HandType.HighCard,
         };
     }
 
-    private int CardValue(char card)
-        => card switch
+    private int CardValue(char card) =>
+        card switch
         {
             'J' => 0,
             'A' => 14,

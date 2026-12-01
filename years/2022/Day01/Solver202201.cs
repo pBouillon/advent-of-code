@@ -1,19 +1,12 @@
 ﻿namespace _2022.Day01;
 
-public class Solver202201()
-    : Solver<IEnumerable<long[]>, long>(year: 2022, day: 01)
+public class Solver202201() : Solver<IEnumerable<long[]>, long>(year: 2022, day: 01)
 {
-    public override long PartOne(IEnumerable<long[]> input)
-        => input
-            .Select(calories => calories.Sum())
-            .Max();
+    public override long PartOne(IEnumerable<long[]> input) =>
+        input.Select(calories => calories.Sum()).Max();
 
-    public override long PartTwo(IEnumerable<long[]> input)
-        => input
-            .Select(calories => calories.Sum())
-            .OrderByDescending(sum => sum)
-            .Take(3)
-            .Sum();
+    public override long PartTwo(IEnumerable<long[]> input) =>
+        input.Select(calories => calories.Sum()).OrderByDescending(sum => sum).Take(3).Sum();
 
     public override IEnumerable<long[]> ParseInput(IEnumerable<string> input)
     {

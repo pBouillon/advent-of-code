@@ -7,29 +7,27 @@ public record Coordinate(int X, int Y, int Aim = 0)
     public int Depth => Y * -1;
 }
 
-public class Solver202102()
-    : Solver<IEnumerable<Command>, int>(year: 2021, day: 02)
+public class Solver202102() : Solver<IEnumerable<Command>, int>(year: 2021, day: 02)
 {
     public override int PartOne(IEnumerable<Command> input)
     {
-        var position = input.Aggregate(
-            new Coordinate(0, 0),
-            (position, command) => command switch
+        var position = input.Aggregate(new Coordinate(0, 0), (position, command) =>
+            command switch
             {
                 { Name: "forward" } => position with { X = position.X + command.Magnitude },
                 { Name: "down" } => position with { Y = position.Y - command.Magnitude },
                 { Name: "up" } => position with { Y = position.Y + command.Magnitude },
                 _ => throw new System.Exception("Unknown command"),
-            });
+            }
+        );
 
         return position.X * position.Depth;
     }
 
     public override int PartTwo(IEnumerable<Command> input)
     {
-        var position = input.Aggregate(
-            new Coordinate(0, 0),
-            (position, command) => command switch
+        var position = input.Aggregate(new Coordinate(0, 0), (position, command) =>
+            command switch
             {
                 { Name: "forward" } => position with
                 {
@@ -39,15 +37,16 @@ public class Solver202102()
                 { Name: "down" } => position with { Aim = position.Aim - command.Magnitude },
                 { Name: "up" } => position with { Aim = position.Aim + command.Magnitude },
                 _ => throw new System.Exception("Unknown command"),
-            });
+            }
+        );
 
         return position.X * position.Depth;
     }
 
-    public override IEnumerable<Command> ParseInput(IEnumerable<string> input)
-        => input.Select(input =>
-            {
-                var split = input.Split(' ');
-                return new Command(split[0], int.Parse(split[1]));
-            });
+    public override IEnumerable<Command> ParseInput(IEnumerable<string> input) =>
+        input.Select(input =>
+        {
+            var split = input.Split(' ');
+            return new Command(split[0], int.Parse(split[1]));
+        });
 }

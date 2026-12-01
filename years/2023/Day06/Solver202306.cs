@@ -2,13 +2,10 @@
 
 namespace _2023.Day06;
 
-public class Solver202306()
-    : Solver<Race[], long>(year: 2023, day: 06)
+public class Solver202306() : Solver<Race[], long>(year: 2023, day: 06)
 {
-    public override long PartOne(Race[] races)
-        => races.Aggregate(
-            seed: 1L,
-            (curr, race) => curr *= race.GetPossibleWinningSolutionsCount());
+    public override long PartOne(Race[] races) =>
+        races.Aggregate(seed: 1L, (curr, race) => curr *= race.GetPossibleWinningSolutionsCount());
 
     public override long PartTwo(Race[] races)
     {
@@ -17,7 +14,8 @@ public class Solver202306()
 
         var longerRace = new Race(
             Time: long.Parse(string.Join("", allTimes)),
-            BestDistance: long.Parse(string.Join("", allDistances)));
+            BestDistance: long.Parse(string.Join("", allDistances))
+        );
 
         return longerRace.GetPossibleWinningSolutionsCount();
     }
@@ -29,13 +27,11 @@ public class Solver202306()
         var times = GetNumbers(document[0]);
         var distances = GetNumbers(document[1]);
 
-        return times.Zip(
-                distances,
-                (time, distance) => new Race(time, distance))
-            .ToArray();
+        return times.Zip(distances, (time, distance) => new Race(time, distance)).ToArray();
 
-        static int[] GetNumbers(string line)
-            => Regex.Matches(line, @"\d+")
+        static int[] GetNumbers(string line) =>
+            Regex
+                .Matches(line, @"\d+")
                 .Cast<Match>()
                 .Select(match => int.Parse(match.Value))
                 .ToArray();

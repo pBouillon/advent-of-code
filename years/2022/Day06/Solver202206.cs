@@ -2,8 +2,7 @@
 
 public record Marker(int Index, string Value);
 
-public class Solver202206()
-    : Solver<string, int>(year: 2022, day: 06)
+public class Solver202206() : Solver<string, int>(year: 2022, day: 06)
 {
     private static int FindMarkerIn(string haystack, int markerLength)
     {
@@ -23,12 +22,9 @@ public class Solver202206()
         return -1;
     }
 
-    public override int PartOne(string input)
-        => FindMarkerIn(input, markerLength: 4);
+    public override int PartOne(string input) => FindMarkerIn(input, markerLength: 4);
 
-    public override int PartTwo(string input)
-        => FindMarkerIn(input, markerLength: 14);
+    public override int PartTwo(string input) => FindMarkerIn(input, markerLength: 14);
 
-    public override string ParseInput(IEnumerable<string> input)
-        => input.First();
+    public override string ParseInput(IEnumerable<string> input) => input.First();
 }

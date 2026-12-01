@@ -1,5 +1,4 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <RootNamespace>_2015</RootNamespace>
@@ -18,5 +17,4 @@
   <ItemGroup>
     <ProjectReference Include="..\AdventOfCode.Commons\AdventOfCode.Commons.csproj" />
   </ItemGroup>
-
 </Project>

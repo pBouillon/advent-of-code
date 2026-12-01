@@ -20,16 +20,16 @@ public static partial class ParsingExtensions
     /// A sign only counts when it does not follow a digit: "2-4" gives 2 and 4.
     /// </summary>
     public static T[] ExtractNumbers<T>(this string line)
-        where T : INumber<T>
-        => [.. NumberRegex()
-            .Matches(line)
-            .Select(match =>
-                T.Parse(match.Value, CultureInfo.InvariantCulture))];
+        where T : INumber<T> =>
+        [
+            .. NumberRegex()
+                .Matches(line)
+                .Select(match => T.Parse(match.Value, CultureInfo.InvariantCulture)),
+        ];
 
     /// <summary>
     /// Extracts every integer in the line as a long, see
     /// <see cref="ExtractNumbers{T}(string)"/>.
     /// </summary>
-    public static long[] AsLongArray(this string line)
-        => line.ExtractNumbers<long>();
+    public static long[] AsLongArray(this string line) => line.ExtractNumbers<long>();
 }

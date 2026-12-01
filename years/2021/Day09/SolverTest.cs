@@ -11,23 +11,17 @@ public class SolverTest : TestEngine<Solver202109, int[][], long>
         [9, 8, 9, 9, 9, 6, 5, 6, 7, 8],
     ];
 
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = _area,
-            Result = 15,
-        },
-        Solution = 591,
-    };
+            Example = new() { Input = _area, Result = 15 },
+            Solution = 591,
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = _area,
-            Result = 1134,
-        },
-        Solution = 1113424,
-    };
+            Example = new() { Input = _area, Result = 1134 },
+            Solution = 1113424,
+        };
 }

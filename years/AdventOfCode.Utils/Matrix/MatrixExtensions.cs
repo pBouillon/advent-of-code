@@ -22,7 +22,8 @@ public static class MatrixExtensions
     public static void TraverseMatrix(
         this IDictionary<Coordinate, char> matrix,
         Action<Coordinate, char>? onCell = null,
-        Action? onNewRow = null)
+        Action? onNewRow = null
+    )
     {
         var orderedRows = matrix
             .OrderBy(cell => cell.Key.Y)
@@ -89,7 +90,8 @@ public static class MatrixExtensions
     public static Dictionary<Coordinate, char> ParseMatrix(
         this IEnumerable<string> source,
         Action<Coordinate, char>? onCell = null,
-        Action? onNewRow = null)
+        Action? onNewRow = null
+    )
     {
         var matrix = new Dictionary<Coordinate, char>();
 

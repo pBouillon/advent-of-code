@@ -2,33 +2,25 @@
 
 public class PuzzleTest : TestEngine<Solver202202, IEnumerable<Round>, int>
 {
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = new[]
+            Example = new()
             {
-                new Round("A", "Y"),
-                new Round("B", "X"),
-                new Round("C", "Z"),
+                Input = new[] { new Round("A", "Y"), new Round("B", "X"), new Round("C", "Z") },
+                Result = 15,
             },
-            Result = 15,
-        },
-        Solution = 11666,
-    };
+            Solution = 11666,
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = new[]
+            Example = new()
             {
-                new Round("A", "Y"),
-                new Round("B", "X"),
-                new Round("C", "Z"),
+                Input = new[] { new Round("A", "Y"), new Round("B", "X"), new Round("C", "Z") },
+                Result = 12,
             },
-            Result = 12,
-        },
-        Solution = 12767,
-    };
+            Solution = 12767,
+        };
 }

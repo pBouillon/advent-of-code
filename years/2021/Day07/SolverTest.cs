@@ -2,23 +2,17 @@
 
 public class SolverTest : TestEngine<Solver202107, int[], int>
 {
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = [16, 1, 2, 0, 4, 2, 7, 1, 2, 14],
-            Result = 37,
-        },
-        Solution = 347509,
-    };
+            Example = new() { Input = [16, 1, 2, 0, 4, 2, 7, 1, 2, 14], Result = 37 },
+            Solution = 347509,
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = [16, 1, 2, 0, 4, 2, 7, 1, 2, 14],
-            Result = 168,
-        },
-        Solution = 98257206,
-    };
+            Example = new() { Input = [16, 1, 2, 0, 4, 2, 7, 1, 2, 14], Result = 168 },
+            Solution = 98257206,
+        };
 }

@@ -13,26 +13,20 @@ public class SolverTest : TestEngine<Solver202110, IEnumerable<string>, long>
         "{<[[]]>}<{[{[{[]{()[[[]",
         "[<(<(<(<{}))><([]([]()",
         "<{([([[(<>()){}]>(<<{{",
-        "<{([{{}}[<[[[<>{}]]]>[]]"
+        "<{([{{}}[<[[[<>{}]]]>[]]",
     };
 
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = _input,
-            Result = 26397,
-        },
-        Solution = 243939
-    };
+            Example = new() { Input = _input, Result = 26397 },
+            Solution = 243939,
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = _input,
-            Result = 288957,
-        },
-        Solution = 2421222841
-    };
+            Example = new() { Input = _input, Result = 288957 },
+            Solution = 2421222841,
+        };
 }

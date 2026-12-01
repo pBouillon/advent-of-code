@@ -3,31 +3,29 @@ using AdventOfCode.Utils.Sequences;
 
 namespace _2043.Day02;
 
-public class Solver202402()
-    : Solver<long[][], long>(year: 2024, day: 02)
+public class Solver202402() : Solver<long[][], long>(year: 2024, day: 02)
 {
-    public override long[][] ParseInput(IEnumerable<string> input)
-        => [.. input.Select(line => line.AsLongArray())];
+    public override long[][] ParseInput(IEnumerable<string> input) =>
+        [.. input.Select(line => line.AsLongArray())];
 
-    public override long PartOne(long[][] input)
-        => input.Count(IsSafeReport);
+    public override long PartOne(long[][] input) => input.Count(IsSafeReport);
 
-    public override long PartTwo(long[][] input)
-    => input.Count(report =>
-    {
-        if (IsSafeReport(report)) return true;
-
-        for (int i = 0; i < report.Length; i++)
+    public override long PartTwo(long[][] input) =>
+        input.Count(report =>
         {
-            var dampened = report
-                .Where((_, index) => index != i)
-                .ToArray();
+            if (IsSafeReport(report))
+                return true;
 
-            if (IsSafeReport(dampened)) return true;
-        }
+            for (int i = 0; i < report.Length; i++)
+            {
+                var dampened = report.Where((_, index) => index != i).ToArray();
 
-        return false;
-    });
+                if (IsSafeReport(dampened))
+                    return true;
+            }
+
+            return false;
+        });
 
     private bool IsSafeReport(long[] report)
     {
@@ -47,38 +45,39 @@ public class Solver202402()
     }
 }
 
-public class SolverTest
-    : TestEngine<Solver202402, long[][], long>
+public class SolverTest : TestEngine<Solver202402, long[][], long>
 {
-    public override Puzzle PartOne => PuzzleBuilder
-        .FromInput([
-            "7 6 4 2 1",
-            "1 2 7 8 9",
-            "9 7 6 2 1",
-            "1 3 2 4 5",
-            "8 6 4 4 1",
-            "1 3 6 7 9",
-        ])
-        .ParsedAs([
-            [7, 6 ,4, 2, 1],
-            [1, 2, 7, 8, 9],
-            [9, 7, 6, 2, 1],
-            [1, 3, 2, 4, 5],
-            [8, 6, 4, 4, 1],
-            [1, 3, 6, 7, 9],
-        ])
-        .ExpectsResult(2)
-        .WithTheActualSolutionBeing(236);
+    public override Puzzle PartOne =>
+        PuzzleBuilder
+            .FromInput([
+                "7 6 4 2 1",
+                "1 2 7 8 9",
+                "9 7 6 2 1",
+                "1 3 2 4 5",
+                "8 6 4 4 1",
+                "1 3 6 7 9",
+            ])
+            .ParsedAs([
+                [7, 6, 4, 2, 1],
+                [1, 2, 7, 8, 9],
+                [9, 7, 6, 2, 1],
+                [1, 3, 2, 4, 5],
+                [8, 6, 4, 4, 1],
+                [1, 3, 6, 7, 9],
+            ])
+            .ExpectsResult(2)
+            .WithTheActualSolutionBeing(236);
 
-    public override Puzzle PartTwo => PuzzleBuilder
-        .FromParsedInput([
-            [7, 6 ,4, 2, 1],
-            [1, 2, 7, 8, 9],
-            [9, 7, 6, 2, 1],
-            [1, 3, 2, 4, 5],
-            [8, 6, 4, 4, 1],
-            [1, 3, 6, 7, 9],
-        ])
-        .ExpectsResult(4)
-        .WithTheActualSolutionBeing(308);
+    public override Puzzle PartTwo =>
+        PuzzleBuilder
+            .FromParsedInput([
+                [7, 6, 4, 2, 1],
+                [1, 2, 7, 8, 9],
+                [9, 7, 6, 2, 1],
+                [1, 3, 2, 4, 5],
+                [8, 6, 4, 4, 1],
+                [1, 3, 6, 7, 9],
+            ])
+            .ExpectsResult(4)
+            .WithTheActualSolutionBeing(308);
 }

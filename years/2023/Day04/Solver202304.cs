@@ -1,19 +1,14 @@
-﻿
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 
 namespace _2023.Day04;
 
-public class Solver202304()
-    : Solver<ScratchCard[], long>(year: 2023, day: 04)
+public class Solver202304() : Solver<ScratchCard[], long>(year: 2023, day: 04)
 {
-    public override long PartOne(ScratchCard[] input)
-        => input.Sum(card => card.Points);
+    public override long PartOne(ScratchCard[] input) => input.Sum(card => card.Points);
 
     public override long PartTwo(ScratchCard[] input)
     {
-        var gainsOf = input.ToDictionary(
-            card => card.Id,
-            card => card.MatchingNumbers);
+        var gainsOf = input.ToDictionary(card => card.Id, card => card.MatchingNumbers);
 
         var cache = new Dictionary<int, int>();
 
@@ -31,7 +26,8 @@ public class Solver202304()
                 return 0;
             }
 
-            var gain = matchingNumbers
+            var gain =
+                matchingNumbers
                 + Enumerable
                     .Range(0, matchingNumbers)
                     .Sum(offset => ComputeWonCardsFor(cardId + offset + 1));
@@ -40,32 +36,26 @@ public class Solver202304()
             return gain;
         }
 
-        return input.Aggregate(
-            seed: 0,
-            (count, card) => count
-                // The card itself
-                + 1
-                // The cards it will make we earn
-                + ComputeWonCardsFor(card.Id));
+        return input.Aggregate(seed: 0, (count, card) =>
+            count
+            // The card itself
+            + 1
+            // The cards it will make we earn
+            + ComputeWonCardsFor(card.Id)
+        );
     }
 
-    public override ScratchCard[] ParseInput(IEnumerable<string> input)
-        => input
+    public override ScratchCard[] ParseInput(IEnumerable<string> input) =>
+        input
             .Select(card =>
             {
-                var cardId = Regex
-                    .Match(card, @"Card\s+(?<id>\d+):")
-                    .Groups["id"]
-                    .Value;
+                var cardId = Regex.Match(card, @"Card\s+(?<id>\d+):").Groups["id"].Value;
 
                 var numbersIndex = card.LastIndexOf(':') + 1;
                 var rawNumbers = card[(numbersIndex + 1)..].Split('|');
 
-                static int[] numbersOf(string raw) => raw
-                    .Split(' ')
-                    .Where(x => x.Length > 0)
-                    .Select(int.Parse)
-                    .ToArray();
+                static int[] numbersOf(string raw) =>
+                    raw.Split(' ').Where(x => x.Length > 0).Select(int.Parse).ToArray();
 
                 return new ScratchCard
                 {

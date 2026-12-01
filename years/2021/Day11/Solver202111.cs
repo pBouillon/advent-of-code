@@ -2,15 +2,14 @@
 
 public record Coordinate(int X, int Y)
 {
-    public IEnumerable<Coordinate> GetNeighbors()
-        => from i in new[] { -1, 0, 1 }
-           from j in new[] { -1, 0, 1 }
-           where i != 0 || j != 0
-           select new Coordinate(X + i, Y + j);
+    public IEnumerable<Coordinate> GetNeighbors() =>
+        from i in new[] { -1, 0, 1 }
+        from j in new[] { -1, 0, 1 }
+        where i != 0 || j != 0
+        select new Coordinate(X + i, Y + j);
 }
 
-public class Solver202111()
-    : Solver<Dictionary<Coordinate, int>, int>(year: 2021, day: 11)
+public class Solver202111() : Solver<Dictionary<Coordinate, int>, int>(year: 2021, day: 11)
 {
     public override int PartOne(Dictionary<Coordinate, int> input)
     {
@@ -24,14 +23,16 @@ public class Solver202111()
             foreach (var coordinate in input.Keys)
             {
                 ++input[coordinate];
-                if (input[coordinate] > 9) toFlash.Enqueue(coordinate);
+                if (input[coordinate] > 9)
+                    toFlash.Enqueue(coordinate);
             }
 
             // Flash
             while (toFlash.Any())
             {
                 var flashed = toFlash.Dequeue();
-                if (hasFlashed.Contains(flashed)) continue;
+                if (hasFlashed.Contains(flashed))
+                    continue;
 
                 hasFlashed.Enqueue(flashed);
                 ++flashes;
@@ -43,12 +44,14 @@ public class Solver202111()
                     .ForEach(neighbor =>
                     {
                         ++input[neighbor];
-                        if (input[neighbor] > 9) toFlash.Enqueue(neighbor);
+                        if (input[neighbor] > 9)
+                            toFlash.Enqueue(neighbor);
                     });
             }
 
             // Reset the flashing octopuses
-            while (hasFlashed.Any()) input[hasFlashed.Dequeue()] = 0;
+            while (hasFlashed.Any())
+                input[hasFlashed.Dequeue()] = 0;
             hasFlashed.Clear();
         }
 
@@ -66,14 +69,16 @@ public class Solver202111()
             foreach (var coordinate in input.Keys)
             {
                 ++input[coordinate];
-                if (input[coordinate] > 9) toFlash.Enqueue(coordinate);
+                if (input[coordinate] > 9)
+                    toFlash.Enqueue(coordinate);
             }
 
             // Flash
             while (toFlash.Any())
             {
                 var flashed = toFlash.Dequeue();
-                if (hasFlashed.Contains(flashed)) continue;
+                if (hasFlashed.Contains(flashed))
+                    continue;
 
                 hasFlashed.Enqueue(flashed);
 
@@ -84,13 +89,16 @@ public class Solver202111()
                     .ForEach(neighbor =>
                     {
                         ++input[neighbor];
-                        if (input[neighbor] > 9) toFlash.Enqueue(neighbor);
+                        if (input[neighbor] > 9)
+                            toFlash.Enqueue(neighbor);
                     });
             }
 
             // Reset the flashing octopuses
-            if (hasFlashed.Count == input.Keys.Count) return step + 1;
-            while (hasFlashed.Any()) input[hasFlashed.Dequeue()] = 0;
+            if (hasFlashed.Count == input.Keys.Count)
+                return step + 1;
+            while (hasFlashed.Any())
+                input[hasFlashed.Dequeue()] = 0;
         }
     }
 
@@ -98,11 +106,17 @@ public class Solver202111()
     {
         var octopuses = input.ToArray();
 
-        return new Dictionary<Coordinate, int>(Enumerable.Range(0, 10)
-            .SelectMany(
-                _ => Enumerable.Range(0, 10),
-                (y, x) => new KeyValuePair<Coordinate, int>(
-                    new Coordinate(x, y),
-                    octopuses[y][x] - '0')));
+        return new Dictionary<Coordinate, int>(
+            Enumerable
+                .Range(0, 10)
+                .SelectMany(
+                    _ => Enumerable.Range(0, 10),
+                    (y, x) =>
+                        new KeyValuePair<Coordinate, int>(
+                            new Coordinate(x, y),
+                            octopuses[y][x] - '0'
+                        )
+                )
+        );
     }
 }

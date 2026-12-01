@@ -60,17 +60,15 @@ public abstract partial class TestEngine<TSolver, TInput, TResult>
     #region Puzzle Builder
     public static class PuzzleBuilder
     {
-        public static ParsedAsStep FromInput(string[] rawInput)
-          => new(rawInput);
+        public static ParsedAsStep FromInput(string[] rawInput) => new(rawInput);
 
-        public static ExpectsResultStep FromParsedInput(TInput parsed)
-         => new(rawInput: [], parsed);
+        public static ExpectsResultStep FromParsedInput(TInput parsed) => new(rawInput: [], parsed);
     }
 
     public class ParsedAsStep(string[] rawInput)
     {
-        public ExpectsResultStep ParsedAs(TInput expectedParsedInput)
-          => new(rawInput, expectedParsedInput);
+        public ExpectsResultStep ParsedAs(TInput expectedParsedInput) =>
+            new(rawInput, expectedParsedInput);
     }
 
     public class ExpectsResultStep(string[] rawInput, TInput parsedInput)
@@ -81,7 +79,7 @@ public abstract partial class TestEngine<TSolver, TInput, TResult>
             {
                 RawInput = rawInput,
                 Input = parsedInput,
-                Result = expectedResult
+                Result = expectedResult,
             };
 
             return new ActualSolutionStep(example);
@@ -90,13 +88,13 @@ public abstract partial class TestEngine<TSolver, TInput, TResult>
 
     public class ActualSolutionStep(Example example)
     {
-        public Puzzle WithTheActualSolutionBeing(TResult solution, bool skipTests = false)
-          => new()
-          {
-              Example = example,
-              Solution = solution,
-              ShouldSkipTests = skipTests
-          };
+        public Puzzle WithTheActualSolutionBeing(TResult solution, bool skipTests = false) =>
+            new()
+            {
+                Example = example,
+                Solution = solution,
+                ShouldSkipTests = skipTests,
+            };
     }
     #endregion
 }

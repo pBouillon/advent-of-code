@@ -1,7 +1,6 @@
 namespace _2025.Day05;
 
-public class Solver202505()
-    : Solver<(List<Range>, long[]), long>(year: 2025, day: 05)
+public class Solver202505() : Solver<(List<Range>, long[]), long>(year: 2025, day: 05)
 {
     public override long PartOne((List<Range>, long[]) input)
     {
@@ -21,9 +20,7 @@ public class Solver202505()
             .TakeWhile(line => line.Contains('-'))
             .Select(line =>
             {
-                var indexes = line.Split('-')
-                    .Select(long.Parse)
-                    .ToArray();
+                var indexes = line.Split('-').Select(long.Parse).ToArray();
 
                 return new Range(indexes[0], indexes[1]);
             })
@@ -35,7 +32,8 @@ public class Solver202505()
             var reduced = Reduced(ranges);
 
             hasBeenReduced = reduced.Count < ranges.Count;
-            if (hasBeenReduced) ranges = reduced;
+            if (hasBeenReduced)
+                ranges = reduced;
         }
 
         var ingredients = input
@@ -58,16 +56,15 @@ public class Solver202505()
             var current = remaining[0];
             remaining.RemoveAt(0);
 
-            var overlaps = remaining
-                .Where(current.OverlapsWith)
-                .ToList();
+            var overlaps = remaining.Where(current.OverlapsWith).ToList();
 
             if (overlaps.Count > 0)
             {
                 remaining.RemoveAll(current.OverlapsWith);
                 result.AddRange(overlaps.Select(current.Merge));
             }
-            else result.Add(current);
+            else
+                result.Add(current);
         }
 
         return result;
@@ -78,51 +75,34 @@ public sealed record Range(long Start, long End)
 {
     public long NumberOfContainedIds = (End - Start) + 1;
 
-    public bool Contains(long number)
-        => number >= Start && number <= End;
+    public bool Contains(long number) => number >= Start && number <= End;
 
-    public Range Merge(Range other)
-        => OverlapsWith(other)
-            ? new(
-                Math.Min(Start, other.Start),
-                Math.Max(End, other.End)
-            )
+    public Range Merge(Range other) =>
+        OverlapsWith(other)
+            ? new(Math.Min(Start, other.Start), Math.Max(End, other.End))
             : throw new ArgumentException(
-                $"Unable to merge non-overlapping range {this} with {other}");
+                $"Unable to merge non-overlapping range {this} with {other}"
+            );
 
-    public bool OverlapsWith(Range other)
-        => other.Contains(Start) || other.Contains(End)
-        || Contains(other.Start) || Contains(other.End);
+    public bool OverlapsWith(Range other) =>
+        other.Contains(Start)
+        || other.Contains(End)
+        || Contains(other.Start)
+        || Contains(other.End);
 }
 
 public class SolverTest : TestEngine<Solver202505, (List<Range>, long[]), long>
 {
-    public override Puzzle PartOne => PuzzleBuilder
-        .FromInput([
-            "3-5",
-            "10-14",
-            "16-20",
-            "12-18",
-            "",
-            "1",
-            "5",
-            "8",
-            "11",
-            "17",
-            "32",
-        ])
-        .ParsedAs((
-            [new Range(3, 5), new Range(10, 20)],
-            [1, 5, 8, 11, 17, 32]
-        ))
-        .ExpectsResult(3)
-        .WithTheActualSolutionBeing(707);
+    public override Puzzle PartOne =>
+        PuzzleBuilder
+            .FromInput(["3-5", "10-14", "16-20", "12-18", "", "1", "5", "8", "11", "17", "32"])
+            .ParsedAs(([new Range(3, 5), new Range(10, 20)], [1, 5, 8, 11, 17, 32]))
+            .ExpectsResult(3)
+            .WithTheActualSolutionBeing(707);
 
-    public override Puzzle PartTwo => PuzzleBuilder
-        .FromParsedInput((
-            [new Range(3, 5), new Range(10, 20)],
-            [1, 5, 8, 11, 17, 32]
-        ))
-        .ExpectsResult(14)
-        .WithTheActualSolutionBeing(361615643045059);
+    public override Puzzle PartTwo =>
+        PuzzleBuilder
+            .FromParsedInput(([new Range(3, 5), new Range(10, 20)], [1, 5, 8, 11, 17, 32]))
+            .ExpectsResult(14)
+            .WithTheActualSolutionBeing(361615643045059);
 }

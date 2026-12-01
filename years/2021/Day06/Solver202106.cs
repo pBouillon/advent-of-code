@@ -1,15 +1,13 @@
 ﻿namespace _2021.Day06;
 
-public class Solver202106()
-    : Solver<Dictionary<int, long>, long>(year: 2021, day: 06)
+public class Solver202106() : Solver<Dictionary<int, long>, long>(year: 2021, day: 06)
 {
     private static Dictionary<int, long> GetNextGeneration(Dictionary<int, long> current)
     {
-        var next = current.ToDictionary(
-                entry => entry.Key - 1,
-                entry => entry.Value);
+        var next = current.ToDictionary(entry => entry.Key - 1, entry => entry.Value);
 
-        if (!next.ContainsKey(-1)) return next;
+        if (!next.ContainsKey(-1))
+            return next;
 
         next[6] = next.GetValueOrDefault(6, 0) + next[-1];
         next[8] = next.GetValueOrDefault(8, 0) + next[-1];
@@ -18,22 +16,24 @@ public class Solver202106()
         return next;
     }
 
-    private static long GetPopulationAfterSomeTime(Dictionary<int, long> initial, int elapsedDays)
-        => Enumerable.Range(0, elapsedDays)
-            .Aggregate(
-                initial,
-                (current, _) => GetNextGeneration(current))
-            .Values
-            .Sum();
+    private static long GetPopulationAfterSomeTime(
+        Dictionary<int, long> initial,
+        int elapsedDays
+    ) =>
+        Enumerable
+            .Range(0, elapsedDays)
+            .Aggregate(initial, (current, _) => GetNextGeneration(current))
+            .Values.Sum();
 
-    public override long PartOne(Dictionary<int, long> input)
-        => GetPopulationAfterSomeTime(input, 80);
+    public override long PartOne(Dictionary<int, long> input) =>
+        GetPopulationAfterSomeTime(input, 80);
 
-    public override long PartTwo(Dictionary<int, long> input)
-        => GetPopulationAfterSomeTime(input, 256);
+    public override long PartTwo(Dictionary<int, long> input) =>
+        GetPopulationAfterSomeTime(input, 256);
 
-    public override Dictionary<int, long> ParseInput(IEnumerable<string> input)
-        => input.First()
+    public override Dictionary<int, long> ParseInput(IEnumerable<string> input) =>
+        input
+            .First()
             .Split(",")
             .Select(int.Parse)
             .GroupBy(internalTimer => internalTimer)

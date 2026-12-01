@@ -8,29 +8,22 @@ public class SolverTest : TestEngine<Solver202212, ElevationMap, int>
         "abcryxxl",
         "accszExk",
         "acctuvwj",
-        "abdefghi"
+        "abdefghi",
     ];
 
-    private ElevationMap Map
-        => new Solver202212().ParseInput(_rawInput);
+    private ElevationMap Map => new Solver202212().ParseInput(_rawInput);
 
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = Map,
-            Result = 31,
-        },
-        Solution = 425,
-    };
+            Example = new() { Input = Map, Result = 31 },
+            Solution = 425,
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = Map,
-            Result = 29,
-        },
-        Solution = 418,
-    };
+            Example = new() { Input = Map, Result = 29 },
+            Solution = 418,
+        };
 }

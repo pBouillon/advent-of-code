@@ -25,7 +25,8 @@ public static class SequenceExtensions
 
             var items = source as TItem[] ?? [.. source];
 
-            return Enumerable.Range(0, Math.Max(0, items.Length - size + 1))
+            return Enumerable
+                .Range(0, Math.Max(0, items.Length - size + 1))
                 .Select(start => items[start..(start + size)]);
         }
     }
@@ -43,7 +44,7 @@ public static class SequenceExtensions
         /// <exception cref="ArgumentOutOfRangeException">
         /// The size is not positive
         /// </exception>
-        public TItem[][] SlidingWindows(int size)
-            => [.. source.AsEnumerable().SlidingWindows(size)];
+        public TItem[][] SlidingWindows(int size) =>
+            [.. source.AsEnumerable().SlidingWindows(size)];
     }
 }

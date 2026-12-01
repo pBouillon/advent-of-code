@@ -30,23 +30,17 @@ public class SolverTest : TestEngine<Solver202213, IEnumerable<Packet>, int>
 
     private IEnumerable<Packet> Input => new Solver202213().ParseInput(_raw);
 
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = Input,
-            Result = 13,
-        },
-        Solution = 6101,
-    };
+            Example = new() { Input = Input, Result = 13 },
+            Solution = 6101,
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = Input,
-            Result = 140,
-        },
-        Solution = 21909,
-    };
+            Example = new() { Input = Input, Result = 140 },
+            Solution = 21909,
+        };
 }

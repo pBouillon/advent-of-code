@@ -4,15 +4,17 @@ namespace _2022.Day05;
 
 public partial record CraneOperation(int Count, int From, int To)
 {
-    public static readonly Regex ParsingRegexp = new("move (\\d+) from (\\d+) to (\\d+)", RegexOptions.Compiled);
+    public static readonly Regex ParsingRegexp = new(
+        "move (\\d+) from (\\d+) to (\\d+)",
+        RegexOptions.Compiled
+    );
 }
 
 public class CratesStack
 {
     private readonly IDictionary<int, string> _stacks = new Dictionary<int, string>();
 
-    public CratesStack(IDictionary<int, string> stacks)
-        => _stacks = stacks;
+    public CratesStack(IDictionary<int, string> stacks) => _stacks = stacks;
 
     public void Apply(CraneOperation operation, string craneModel)
     {
@@ -29,8 +31,8 @@ public class CratesStack
         _stacks[from] = _stacks[from][..^count];
     }
 
-    public IEnumerable<char> GetTopCrateOnEachStack()
-        => _stacks.Values.Select(crates => crates[^1]);
+    public IEnumerable<char> GetTopCrateOnEachStack() =>
+        _stacks.Values.Select(crates => crates[^1]);
 }
 
 public class CraneOrdering
@@ -39,8 +41,8 @@ public class CraneOrdering
 
     private readonly IEnumerable<CraneOperation> _operations;
 
-    public CraneOrdering(CratesStack crates, IEnumerable<CraneOperation> operations)
-        => (_crates, _operations) = (crates, operations);
+    public CraneOrdering(CratesStack crates, IEnumerable<CraneOperation> operations) =>
+        (_crates, _operations) = (crates, operations);
 
     public string GetTopCratesAfterOperationsUsing(string crateModel = "CrateMover 9000")
     {
@@ -53,14 +55,13 @@ public class CraneOrdering
     }
 }
 
-public class Solver202205()
-    : Solver<CraneOrdering, string>(year: 2022, day: 05)
+public class Solver202205() : Solver<CraneOrdering, string>(year: 2022, day: 05)
 {
-    public override string PartOne(CraneOrdering input)
-        => input.GetTopCratesAfterOperationsUsing("CrateMover 9000");
+    public override string PartOne(CraneOrdering input) =>
+        input.GetTopCratesAfterOperationsUsing("CrateMover 9000");
 
-    public override string PartTwo(CraneOrdering input)
-        => input.GetTopCratesAfterOperationsUsing("CrateMover 9001");
+    public override string PartTwo(CraneOrdering input) =>
+        input.GetTopCratesAfterOperationsUsing("CrateMover 9001");
 
     public override CraneOrdering ParseInput(IEnumerable<string> input)
     {
@@ -86,20 +87,16 @@ public class Solver202205()
                 .Aggregate(
                     string.Empty,
                     (crates, row) => crates + row[index],
-                    crates => crates.TrimEnd());
+                    crates => crates.TrimEnd()
+                );
         }
 
         var columnCount = drawnStacks.First().Count(char.IsDigit);
 
-        var stacks = Enumerable.Range(1, columnCount)
-            .Select(i => new
-            {
-                Index = i,
-                Crates = GetCratesOnColumn(i),
-            })
-            .ToDictionary(
-                entry => entry.Index,
-                entry => entry.Crates);
+        var stacks = Enumerable
+            .Range(1, columnCount)
+            .Select(i => new { Index = i, Crates = GetCratesOnColumn(i) })
+            .ToDictionary(entry => entry.Index, entry => entry.Crates);
 
         var operations = content
             // Skip the crates stacks
@@ -109,9 +106,9 @@ public class Solver202205()
             // Parse the operations
             .Select(line =>
             {
-                var groups = CraneOperation.ParsingRegexp.Match(line)
-                    .Groups
-                    .Cast<Group>()
+                var groups = CraneOperation
+                    .ParsingRegexp.Match(line)
+                    .Groups.Cast<Group>()
                     .Skip(1)
                     .Select(group => int.Parse(group.Value))
                     .ToArray();

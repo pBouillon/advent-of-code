@@ -1,7 +1,6 @@
 ﻿namespace _2021.Day01;
 
-public class Solver202101()
-    : Solver<int[], int>(year: 2021, day: 01)
+public class Solver202101() : Solver<int[], int>(year: 2021, day: 01)
 {
     public override int PartOne(int[] input)
     {
@@ -9,7 +8,8 @@ public class Solver202101()
 
         for (var i = 1; i < input.Length; ++i)
         {
-            if (input[i - 1] < input[i]) ++count;
+            if (input[i - 1] < input[i])
+                ++count;
         }
 
         return count;
@@ -17,13 +17,14 @@ public class Solver202101()
 
     public override int PartTwo(int[] input)
     {
-        var windowSums = Enumerable.Range(0, input.Length - 2)
+        var windowSums = Enumerable
+            .Range(0, input.Length - 2)
             .Select(offset => input[offset..(offset + 3)].Sum())
             .ToArray();
 
         return PartOne(windowSums);
     }
 
-    public override int[] ParseInput(IEnumerable<string> input)
-        => input.Select(int.Parse).ToArray();
+    public override int[] ParseInput(IEnumerable<string> input) =>
+        input.Select(int.Parse).ToArray();
 }

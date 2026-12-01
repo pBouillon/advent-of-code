@@ -1,6 +1,7 @@
 ﻿namespace _2021.Day13;
 
-public class SolverTest : TestEngine<Solver202113, (ISet<Coordinate>, IEnumerable<FoldingInstruction>), string>
+public class SolverTest
+    : TestEngine<Solver202113, (ISet<Coordinate>, IEnumerable<FoldingInstruction>), string>
 {
     private readonly ISet<Coordinate> _points = new HashSet<Coordinate>
     {
@@ -30,23 +31,17 @@ public class SolverTest : TestEngine<Solver202113, (ISet<Coordinate>, IEnumerabl
         new(Axis.X, 5),
     };
 
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = (_points, _instructions),
-            Result = "17",
-        },
-        Solution = "666",
-    };
+            Example = new() { Input = (_points, _instructions), Result = "17" },
+            Solution = "666",
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = (_points, _instructions),
-            Result = string.Empty,
-        },
-        Solution = "CJHAZHKU",
-    };
+            Example = new() { Input = (_points, _instructions), Result = string.Empty },
+            Solution = "CJHAZHKU",
+        };
 }

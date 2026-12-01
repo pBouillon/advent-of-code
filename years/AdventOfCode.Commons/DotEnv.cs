@@ -16,11 +16,16 @@ internal static class DotEnv
     /// </summary>
     public static string? Get(string key)
     {
-        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
+        for (
+            var directory = new DirectoryInfo(AppContext.BaseDirectory);
+            directory is not null;
+            directory = directory.Parent
+        )
         {
             var path = Path.Combine(directory.FullName, FileName);
 
-            if (File.Exists(path) && TryRead(path, key) is { } value) return value;
+            if (File.Exists(path) && TryRead(path, key) is { } value)
+                return value;
         }
 
         return null;
@@ -37,7 +42,8 @@ internal static class DotEnv
             {
                 var entry = line.Trim();
 
-                if (entry.Length == 0 || entry.StartsWith('#')) continue;
+                if (entry.Length == 0 || entry.StartsWith('#'))
+                    continue;
 
                 if (entry.StartsWith("export ", StringComparison.Ordinal))
                 {
@@ -45,7 +51,8 @@ internal static class DotEnv
                 }
 
                 var separator = entry.IndexOf('=');
-                if (separator <= 0 || entry[..separator].Trim() != key) continue;
+                if (separator <= 0 || entry[..separator].Trim() != key)
+                    continue;
 
                 var value = Unquote(entry[(separator + 1)..].Trim());
                 return value.Length > 0 ? value : null;
@@ -62,8 +69,8 @@ internal static class DotEnv
     /// <summary>
     /// Removes one pair of matching single or double quotes surrounding <paramref name="value"/>, if any.
     /// </summary>
-    private static string Unquote(string value)
-        => value.Length >= 2 && (value[0] is '"' or '\'') && value[^1] == value[0]
+    private static string Unquote(string value) =>
+        value.Length >= 2 && (value[0] is '"' or '\'') && value[^1] == value[0]
             ? value[1..^1]
             : value;
 }

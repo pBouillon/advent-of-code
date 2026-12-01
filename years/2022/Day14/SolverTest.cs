@@ -8,23 +8,17 @@ public class SolverTest : TestEngine<Solver202214, Cave, int>
         "503,4 -> 502,4 -> 502,9 -> 494,9",
     };
 
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = new Solver202214().ParseInput(_rawInput),
-            Result = 24,
-        },
-        Solution = 901,
-    };
+            Example = new() { Input = new Solver202214().ParseInput(_rawInput), Result = 24 },
+            Solution = 901,
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = new Solver202214().ParseInput(_rawInput),
-            Result = 93,
-        },
-        Solution = 24589,
-    };
+            Example = new() { Input = new Solver202214().ParseInput(_rawInput), Result = 93 },
+            Solution = 24589,
+        };
 }

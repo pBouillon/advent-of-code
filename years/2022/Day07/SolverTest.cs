@@ -9,11 +9,7 @@ public class SolverTest : TestEngine<Solver202207, Directory, long>
             new Directory
             {
                 Name = "/",
-                Files = new()
-                {
-                    new File("b.txt", 14848514),
-                    new File("c.dat", 8504156),
-                },
+                Files = new() { new File("b.txt", 14848514), new File("c.dat", 8504156) },
             }
         },
         {
@@ -34,10 +30,7 @@ public class SolverTest : TestEngine<Solver202207, Directory, long>
             new Directory
             {
                 Name = "e",
-                Files = new()
-                {
-                  new File("i", 584),
-                },
+                Files = new() { new File("i", 584) },
             }
         },
         {
@@ -58,17 +51,10 @@ public class SolverTest : TestEngine<Solver202207, Directory, long>
 
     private Directory GetInput()
     {
-        _directories["/"].Children = new()
-        {
-            _directories["a"],
-            _directories["d"],
-        };
+        _directories["/"].Children = new() { _directories["a"], _directories["d"] };
 
         _directories["a"].Parent = _directories["/"];
-        _directories["a"].Children = new()
-        {
-            _directories["e"],
-        };
+        _directories["a"].Children = new() { _directories["e"] };
 
         _directories["e"].Parent = _directories["a"];
 
@@ -77,23 +63,17 @@ public class SolverTest : TestEngine<Solver202207, Directory, long>
         return _directories["/"];
     }
 
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = GetInput(),
-            Result = 95437,
-        },
-        Solution = 1243729,
-    };
+            Example = new() { Input = GetInput(), Result = 95437 },
+            Solution = 1243729,
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = GetInput(),
-            Result = 24933642,
-        },
-        Solution = 4443914,
-    };
+            Example = new() { Input = GetInput(), Result = 24933642 },
+            Solution = 4443914,
+        };
 }

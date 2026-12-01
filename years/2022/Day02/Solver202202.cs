@@ -8,28 +8,28 @@ public record Round(string Opponent, string You)
     {
         { "X", 1 },
         { "Y", 2 },
-        { "Z", 3 }
+        { "Z", 3 },
     };
 
     private readonly Dictionary<string, string> _mirror = new()
     {
-        { "A", "X" },  // Rock
-        { "B", "Y" },  // Paper
-        { "C", "Z" },  // Scissors
+        { "A", "X" }, // Rock
+        { "B", "Y" }, // Paper
+        { "C", "Z" }, // Scissors
     };
 
     private readonly Dictionary<string, string> _winCombinations = new()
     {
-        { "A", "Y" },  // Rock vs Paper
-        { "B", "Z" },  // Paper vs Scissors
-        { "C", "X" },  // Scissors vs Rock
+        { "A", "Y" }, // Rock vs Paper
+        { "B", "Z" }, // Paper vs Scissors
+        { "C", "X" }, // Scissors vs Rock
     };
 
     private readonly Dictionary<string, string> _loseCombinations = new()
     {
-        { "A", "Z" },  // Rock vs Scissors
-        { "B", "X" },  // Paper vs Rock
-        { "C", "Y" },  // Scissors vs Paper
+        { "A", "Z" }, // Rock vs Scissors
+        { "B", "X" }, // Paper vs Rock
+        { "C", "Y" }, // Scissors vs Paper
     };
 
     public int Score => _moveScore[You] + RoundScore();
@@ -57,30 +57,29 @@ public record Round(string Opponent, string You)
         {
             You = You switch
             {
-                "X" => _loseCombinations[Opponent],  // Should lose
-                "Y" => _mirror[Opponent],            // Should draw
-                "Z" => _winCombinations[Opponent],   // Should win
+                "X" => _loseCombinations[Opponent], // Should lose
+                "Y" => _mirror[Opponent], // Should draw
+                "Z" => _winCombinations[Opponent], // Should win
                 _ => throw new UnreachableException(),
-            }
+            },
         };
 
         return roundWithOutcome.Score;
     }
 }
 
-public class Solver202202()
-    : Solver<IEnumerable<Round>, int>(year: 2022, day: 02)
+public class Solver202202() : Solver<IEnumerable<Round>, int>(year: 2022, day: 02)
 {
-    public override int PartOne(IEnumerable<Round> input)
-        => input.Select(round => round.Score).Sum();
+    public override int PartOne(IEnumerable<Round> input) =>
+        input.Select(round => round.Score).Sum();
 
-    public override int PartTwo(IEnumerable<Round> input)
-        => input.Select(round => round.RoundScoreWithOutcome()).Sum();
+    public override int PartTwo(IEnumerable<Round> input) =>
+        input.Select(round => round.RoundScoreWithOutcome()).Sum();
 
-    public override IEnumerable<Round> ParseInput(IEnumerable<string> input)
-        => input.Select(line =>
-            {
-                var parts = line.Split(' ');
-                return new Round(parts[0], parts[1]);
-            });
+    public override IEnumerable<Round> ParseInput(IEnumerable<string> input) =>
+        input.Select(line =>
+        {
+            var parts = line.Split(' ');
+            return new Round(parts[0], parts[1]);
+        });
 }

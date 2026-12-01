@@ -1,22 +1,17 @@
 ﻿namespace _2023.Day01;
 
-public class Solver202301()
-    : Solver<string[], long>(year: 2023, day: 01)
+public class Solver202301() : Solver<string[], long>(year: 2023, day: 01)
 {
     public override long PartOne(string[] input)
     {
         static long ExtractNumber(string slice)
         {
-            var digits = slice
-                .Where(char.IsDigit)
-                .ToList();
+            var digits = slice.Where(char.IsDigit).ToList();
 
             return long.Parse($"{digits.First()}{digits.Last()}");
         }
 
-        return input
-            .Select(ExtractNumber)
-            .Sum();
+        return input.Select(ExtractNumber).Sum();
     }
 
     public override long PartTwo(string[] input)
@@ -74,11 +69,8 @@ public class Solver202301()
             return ExtractNumber(slice, digits, ++index);
         }
 
-        return input
-            .Select(line => ExtractNumber(line, new Queue<char>()))
-            .Sum();
+        return input.Select(line => ExtractNumber(line, new Queue<char>())).Sum();
     }
 
-    public override string[] ParseInput(IEnumerable<string> input)
-        => input.ToArray();
+    public override string[] ParseInput(IEnumerable<string> input) => input.ToArray();
 }

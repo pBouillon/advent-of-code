@@ -21,8 +21,7 @@ public class Directory
     }
 }
 
-public class Solver202207()
-    : Solver<Directory, long>(year: 2022, day: 07)
+public class Solver202207() : Solver<Directory, long>(year: 2022, day: 07)
 {
     public override long PartOne(Directory root)
     {
@@ -89,9 +88,7 @@ public class Solver202207()
             if (splitted[0] == "$")
             {
                 var command = splitted[1];
-                var argument = splitted.Length > 2
-                    ? splitted[2]
-                    : null;
+                var argument = splitted.Length > 2 ? splitted[2] : null;
 
                 // Noop
                 if (command == "ls")
@@ -106,13 +103,11 @@ public class Solver202207()
                 // Change directory
                 else
                 {
-                    var child = currentDirectory.Children.FirstOrDefault(folder => folder.Name == argument);
+                    var child = currentDirectory.Children.FirstOrDefault(folder =>
+                        folder.Name == argument
+                    );
 
-                    child ??= new Directory
-                    {
-                        Name = argument!,
-                        Parent = currentDirectory,
-                    };
+                    child ??= new Directory { Name = argument!, Parent = currentDirectory };
 
                     currentDirectory.Children.Add(child);
 

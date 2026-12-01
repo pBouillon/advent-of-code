@@ -1,13 +1,13 @@
 ﻿namespace _2015.Day01;
 
-public class Solver201501()
-    : Solver<string, int>(year: 2015, day: 1)
+public class Solver201501() : Solver<string, int>(year: 2015, day: 1)
 {
     public override int PartOne(string input)
     {
         static int Recursive(string floors, int current = 0)
         {
-            if (floors.Length == 0) return current;
+            if (floors.Length == 0)
+                return current;
 
             var head = floors[0];
             var tail = floors[1..];
@@ -16,7 +16,7 @@ public class Solver201501()
             {
                 '(' => Recursive(tail, ++current),
                 ')' => Recursive(tail, --current),
-                _ => throw new Exception($"Unexpected symbol '{head}'")
+                _ => throw new Exception($"Unexpected symbol '{head}'"),
             };
         }
 
@@ -27,7 +27,8 @@ public class Solver201501()
     {
         static int Recursive(string floors, int current = 0, int position = 0)
         {
-            if (current == -1) return position;
+            if (current == -1)
+                return position;
 
             var head = floors[0];
             var tail = floors[1..];
@@ -36,13 +37,12 @@ public class Solver201501()
             {
                 '(' => Recursive(tail, ++current, ++position),
                 ')' => Recursive(tail, --current, ++position),
-                _ => throw new System.Exception($"Unexpected symbol '{head}'")
+                _ => throw new System.Exception($"Unexpected symbol '{head}'"),
             };
         }
 
         return Recursive(input);
     }
 
-    public override string ParseInput(IEnumerable<string> input)
-        => input.First();
+    public override string ParseInput(IEnumerable<string> input) => input.First();
 }

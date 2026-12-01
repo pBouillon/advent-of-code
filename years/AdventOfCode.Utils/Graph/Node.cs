@@ -32,14 +32,12 @@ public sealed class Node<TValue>(TValue value)
     /// <summary>
     /// Links this node to the given one, without a link back.
     /// </summary>
-    public void AddUnidirectionalLinkTo(Node<TValue> node)
-        => ConnectsTo.Add(node);
+    public void AddUnidirectionalLinkTo(Node<TValue> node) => ConnectsTo.Add(node);
 
     /// <summary>
     /// Tells whether this node has no outgoing link.
     /// </summary>
-    public bool IsLeaf()
-        => ConnectsTo.Count == 0;
+    public bool IsLeaf() => ConnectsTo.Count == 0;
 
     /// <summary>
     /// Returns every reachable node with no outgoing link, this one included.

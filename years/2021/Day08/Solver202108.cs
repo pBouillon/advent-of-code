@@ -2,8 +2,7 @@
 
 public record Entry(IEnumerable<string> SignalPatterns, IEnumerable<string> OutputValueDigits);
 
-public class Solver202108()
-    : Solver<IEnumerable<Entry>, int>(year: 2021, day: 08)
+public class Solver202108() : Solver<IEnumerable<Entry>, int>(year: 2021, day: 08)
 {
     private static Dictionary<string, string> GetSymbolsTable(string[] signalPatterns)
     {
@@ -17,7 +16,8 @@ public class Solver202108()
 
         var symbols = uniqueSymbolSegmentsCount.ToDictionary(
             kvp => kvp.Key,
-            kvp => signalPatterns.Single(pattern => pattern.Length == kvp.Value));
+            kvp => signalPatterns.Single(pattern => pattern.Length == kvp.Value)
+        );
 
         // 6 digits symbols (0, 6, 9)
         var sixDigitsSymbols = signalPatterns
@@ -35,7 +35,9 @@ public class Solver202108()
             .ToList();
 
         // '3' is the only digit made of 5 segments and containing all of the segments of '1'
-        symbols["3"] = fiveDigitsSymbols.Single(candidate => symbols["1"].ToCharArray().All(candidate.Contains));
+        symbols["3"] = fiveDigitsSymbols.Single(candidate =>
+            symbols["1"].ToCharArray().All(candidate.Contains)
+        );
 
         fiveDigitsSymbols.Remove(symbols["3"]);
 
@@ -48,7 +50,9 @@ public class Solver202108()
         symbols["0"] = sixDigitsSymbols.Single();
 
         // '5' is the only digit made of 5 segments distinct from '6' by only one segment
-        symbols["5"] = fiveDigitsSymbols.Single(candidate => symbols["6"].Count(segment => !candidate.Contains(segment)) == 1);
+        symbols["5"] = fiveDigitsSymbols.Single(candidate =>
+            symbols["6"].Count(segment => !candidate.Contains(segment)) == 1
+        );
 
         fiveDigitsSymbols.Remove(symbols["5"]);
 
@@ -56,20 +60,18 @@ public class Solver202108()
         symbols["2"] = fiveDigitsSymbols.Single();
 
         // Invert the map to return a decoder as: "segments" => "digit"
-        return symbols.ToDictionary(
-            kvp => kvp.Value,
-            kvp => kvp.Key);
+        return symbols.ToDictionary(kvp => kvp.Value, kvp => kvp.Key);
     }
 
-    public override int PartOne(IEnumerable<Entry> input)
-        => input
+    public override int PartOne(IEnumerable<Entry> input) =>
+        input
             .Select(entry => entry.OutputValueDigits)
-            .Sum(digits => digits
-                .Count(digit => new[] { 2, 4, 3, 7 }
-                .Contains(digit.Distinct().Count())));
+            .Sum(digits =>
+                digits.Count(digit => new[] { 2, 4, 3, 7 }.Contains(digit.Distinct().Count()))
+            );
 
-    public override int PartTwo(IEnumerable<Entry> input)
-        => input
+    public override int PartTwo(IEnumerable<Entry> input) =>
+        input
             .Select(entry =>
             {
                 var (signalPatterns, outputValueDigits) = entry;
@@ -82,16 +84,14 @@ public class Solver202108()
 
                 return outputValueDigits
                     .Select(digit => string.Join(string.Empty, digit.OrderBy(x => x)))
-                    .Aggregate(
-                        string.Empty,
-                        (current, next) => current + symbol[next]);
+                    .Aggregate(string.Empty, (current, next) => current + symbol[next]);
             })
             .Sum(int.Parse);
 
-    public override IEnumerable<Entry> ParseInput(IEnumerable<string> input)
-        => input.Select(line =>
-            {
-                var parts = line.Split(" | ");
-                return new Entry(parts[0].Split(" "), parts[1].Split(" "));
-            });
+    public override IEnumerable<Entry> ParseInput(IEnumerable<string> input) =>
+        input.Select(line =>
+        {
+            var parts = line.Split(" | ");
+            return new Entry(parts[0].Split(" "), parts[1].Split(" "));
+        });
 }

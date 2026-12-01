@@ -6,15 +6,18 @@ public record Coordinate(int Depth, int Column)
 {
     public static Coordinate From(string raw)
     {
-        var axes = raw.Split(',')
-            .Select(int.Parse)
-            .ToArray();
+        var axes = raw.Split(',').Select(int.Parse).ToArray();
 
         return new Coordinate(axes[1], axes[0]);
     }
 }
 
-public enum Material { Air, Rock, Sand }
+public enum Material
+{
+    Air,
+    Rock,
+    Sand,
+}
 
 public class Cave
 {
@@ -44,9 +47,8 @@ public class Cave
         _flooredCave = new Material[floorDepth, floorWidth];
         for (var i = 0; i < Depth * floorWidth; ++i)
         {
-            _flooredCave[i % floorDepth, i / floorDepth] = i % floorDepth == floorDepth - 1
-                ? Material.Rock
-                : Material.Air;
+            _flooredCave[i % floorDepth, i / floorDepth] =
+                i % floorDepth == floorDepth - 1 ? Material.Rock : Material.Air;
         }
     }
 
@@ -55,14 +57,19 @@ public class Cave
         // Floored cave
         var delta = new
         {
-            Column = from.Column == to.Column ? 0 : from.Column < to.Column ? 1 : -1,
-            Depth = from.Depth == to.Depth ? 0 : from.Depth < to.Depth ? 1 : -1,
+            Column = from.Column == to.Column ? 0
+            : from.Column < to.Column ? 1
+            : -1,
+            Depth = from.Depth == to.Depth ? 0
+            : from.Depth < to.Depth ? 1
+            : -1,
         };
 
         for (
             var (depth, column) = from;
             depth - delta.Depth != to.Depth || column - delta.Column != to.Column;
-            (depth, column) = (depth + delta.Depth, column + delta.Column))
+            (depth, column) = (depth + delta.Depth, column + delta.Column)
+        )
         {
             _flooredCave[depth, _floorOffset + column] = Material.Rock;
         }
@@ -74,7 +81,8 @@ public class Cave
         for (
             var (depth, column) = from;
             depth - delta.Depth != to.Depth || column - delta.Column != to.Column;
-            (depth, column) = (depth + delta.Depth, column + delta.Column))
+            (depth, column) = (depth + delta.Depth, column + delta.Column)
+        )
         {
             _cave[depth, column] = Material.Rock;
         }
@@ -130,39 +138,42 @@ public class Cave
         return hasReachedTheSource;
     }
 
-    private Coordinate? GetNextCoordinateOfGrainOn(Coordinate initialCoordinate, bool floored = false)
+    private Coordinate? GetNextCoordinateOfGrainOn(
+        Coordinate initialCoordinate,
+        bool floored = false
+    )
     {
         // A unit of sand always falls down one step if possible
         var bellow = initialCoordinate with { Depth = initialCoordinate.Depth + 1 };
-        if (!IsBlocked(bellow)) return bellow;
+        if (!IsBlocked(bellow))
+            return bellow;
 
         // The unit of sand attempts to instead move diagonally one step down and to the left
         var downLeft = bellow with { Column = bellow.Column - 1 };
 
-        if (IsIntoTheAbyss(downLeft)) return null;
-        if (!IsBlocked(downLeft)) return downLeft;
+        if (IsIntoTheAbyss(downLeft))
+            return null;
+        if (!IsBlocked(downLeft))
+            return downLeft;
 
         // If that tile is blocked, the unit of sand attempts to instead move diagonally one step
         // down and to the right
         var downRight = bellow with { Column = bellow.Column + 1 };
 
-        if (IsIntoTheAbyss(downRight)) return null;
+        if (IsIntoTheAbyss(downRight))
+            return null;
 
-        return IsBlocked(downRight)
-            ? initialCoordinate
-            : downRight;
+        return IsBlocked(downRight) ? initialCoordinate : downRight;
 
-        bool IsBlocked(Coordinate coordinate)
-            => floored
+        bool IsBlocked(Coordinate coordinate) =>
+            floored
                 ? _flooredCave[coordinate.Depth, coordinate.Column] != Material.Air
                 : _cave[coordinate.Depth, coordinate.Column] != Material.Air;
 
-        bool IsIntoTheAbyss(Coordinate coordinate)
-            => coordinate.Depth > (floored ? Depth + 2 : Depth)
+        bool IsIntoTheAbyss(Coordinate coordinate) =>
+            coordinate.Depth > (floored ? Depth + 2 : Depth)
             || coordinate.Column < 0
-            || coordinate.Column >= (floored
-                ? _floorOffset + Width + _floorOffset
-                : Width);
+            || coordinate.Column >= (floored ? _floorOffset + Width + _floorOffset : Width);
     }
 
     public override string ToString()
@@ -213,14 +224,14 @@ public class Cave
     }
 }
 
-public class Solver202214()
-    : Solver<Cave, int>(year: 2022, day: 14)
+public class Solver202214() : Solver<Cave, int>(year: 2022, day: 14)
 {
     public override int PartOne(Cave input)
     {
         var counter = 0;
 
-        while (!input.DropSandToTheVoid()) ++counter;
+        while (!input.DropSandToTheVoid())
+            ++counter;
 
         return counter;
     }
@@ -229,7 +240,8 @@ public class Solver202214()
     {
         var counter = 1;
 
-        while (!input.DropSandUntilReachingTheSource()) ++counter;
+        while (!input.DropSandUntilReachingTheSource())
+            ++counter;
 
         return counter;
     }
@@ -245,9 +257,7 @@ public class Solver202214()
         // Extract the rock lines and compute the cave dimensions
         foreach (var line in input)
         {
-            var coordinates = line.Split(" -> ")
-                .Select(Coordinate.From)
-                .ToArray();
+            var coordinates = line.Split(" -> ").Select(Coordinate.From).ToArray();
 
             for (var i = 1; i < coordinates.Length; ++i)
             {
@@ -255,17 +265,11 @@ public class Solver202214()
                 var to = coordinates[i];
 
                 // Update the dimensions
-                caveDepth = int.Max(
-                    caveDepth,
-                    int.Max(from.Depth, to.Depth));
+                caveDepth = int.Max(caveDepth, int.Max(from.Depth, to.Depth));
 
-                caveMinWidth = int.Min(
-                    caveMinWidth,
-                    int.Min(from.Column, to.Column));
+                caveMinWidth = int.Min(caveMinWidth, int.Min(from.Column, to.Column));
 
-                caveMaxWidth = int.Max(
-                    caveMaxWidth,
-                    int.Max(from.Column, to.Column));
+                caveMaxWidth = int.Max(caveMaxWidth, int.Max(from.Column, to.Column));
 
                 // Add the line
                 rockLines.Add((from, to));

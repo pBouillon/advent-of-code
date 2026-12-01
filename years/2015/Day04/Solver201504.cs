@@ -3,8 +3,7 @@ using System.Text;
 
 namespace _2015.Day04;
 
-public class Solver201504()
-    : Solver<string, int>(year: 2015, day: 04)
+public class Solver201504() : Solver<string, int>(year: 2015, day: 04)
 {
     private readonly HashAlgorithm _md5 = (HashAlgorithm)CryptoConfig.CreateFromName("MD5")!;
 
@@ -18,9 +17,10 @@ public class Solver201504()
         var hash = _md5.ComputeHash(encoded);
 
         // String representation (similar to UNIX format)
-        return BitConverter.ToString(hash)
-           // Without dashes
-           .Replace("-", string.Empty);
+        return BitConverter
+            .ToString(hash)
+            // Without dashes
+            .Replace("-", string.Empty);
     }
 
     public override int PartOne(string input)
@@ -37,6 +37,5 @@ public class Solver201504()
         return i;
     }
 
-    public override string ParseInput(IEnumerable<string> input)
-        => input.First();
+    public override string ParseInput(IEnumerable<string> input) => input.First();
 }

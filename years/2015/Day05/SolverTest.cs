@@ -2,36 +2,38 @@
 
 public class SolverTest : TestEngine<Solver201505, IEnumerable<string>, int>
 {
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = new[]
+            Example = new()
             {
-                "ugknbfddgicrmopn",  // Nice
-                "aaa",               // Nice
-                "jchzalrnumimnmhp",  // Not nice
-                "haegwjzuvuyypxyu",  // Not nice
-                "dvszwmarrgswjxmb"   // Not nice
+                Input = new[]
+                {
+                    "ugknbfddgicrmopn", // Nice
+                    "aaa", // Nice
+                    "jchzalrnumimnmhp", // Not nice
+                    "haegwjzuvuyypxyu", // Not nice
+                    "dvszwmarrgswjxmb", // Not nice
+                },
+                Result = 2,
             },
-            Result = 2,
-        },
-        Solution = 236,
-    };
+            Solution = 236,
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = new[]
+            Example = new()
             {
-            "qjhvhtzxzqqjkmpb",  // Nice
-            "xxyxx",             // Nice
-            "uurcxstgmygtbstg",  // Not nice
-            "ieodomkazucvgmuy"   // Not nice
+                Input = new[]
+                {
+                    "qjhvhtzxzqqjkmpb", // Nice
+                    "xxyxx", // Nice
+                    "uurcxstgmygtbstg", // Not nice
+                    "ieodomkazucvgmuy", // Not nice
+                },
+                Result = 2,
             },
-            Result = 2,
-        },
-        Solution = 51,
-    };
+            Solution = 51,
+        };
 }

@@ -2,23 +2,17 @@
 
 public class SolverTest : TestEngine<Solver201502, IEnumerable<Dimension>, int>
 {
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = new[] { new Dimension(2, 3, 4) },
-            Result = 58,
-        },
-        Solution = 1586300,
-    };
+            Example = new() { Input = new[] { new Dimension(2, 3, 4) }, Result = 58 },
+            Solution = 1586300,
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = new[] { new Dimension(1, 1, 10) },
-            Result = 14,
-        },
-        Solution = 3737498,
-    };
+            Example = new() { Input = new[] { new Dimension(1, 1, 10) }, Result = 14 },
+            Solution = 3737498,
+        };
 }

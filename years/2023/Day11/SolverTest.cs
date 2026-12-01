@@ -4,7 +4,8 @@ namespace _2023.Day11;
 
 public class SolverTest : TestEngine<Solver202311, Image, long>
 {
-    private readonly string[] _rawImage = [
+    private readonly string[] _rawImage =
+    [
         "...#......",
         ".......#..",
         "#.........",
@@ -17,23 +18,17 @@ public class SolverTest : TestEngine<Solver202311, Image, long>
         "#...#.....",
     ];
 
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = new Image(_rawImage.ParseMatrix()),
-            Result = 374,
-        },
-        Solution = 9_918_828,
-    };
+            Example = new() { Input = new Image(_rawImage.ParseMatrix()), Result = 374 },
+            Solution = 9_918_828,
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = new Image(_rawImage.ParseMatrix()),
-            Result = 82_000_210,
-        },
-        Solution = 692_506_533_832,
-    };
+            Example = new() { Input = new Image(_rawImage.ParseMatrix()), Result = 82_000_210 },
+            Solution = 692_506_533_832,
+        };
 }

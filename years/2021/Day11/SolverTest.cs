@@ -15,7 +15,7 @@ public class SolverTest : TestEngine<Solver202111, Dictionary<Coordinate, int>, 
             "2176841721",
             "6882881134",
             "4846848554",
-            "5283751526"
+            "5283751526",
         };
 
         return new Dictionary<Coordinate, int>(
@@ -25,23 +25,17 @@ public class SolverTest : TestEngine<Solver202111, Dictionary<Coordinate, int>, 
         );
     }
 
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = GetOctopuses(),
-            Result = 1656,
-        },
-        Solution = 1613
-    };
+            Example = new() { Input = GetOctopuses(), Result = 1656 },
+            Solution = 1613,
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = GetOctopuses(),
-            Result = 195,
-        },
-        Solution = 510
-    };
+            Example = new() { Input = GetOctopuses(), Result = 195 },
+            Solution = 510,
+        };
 }

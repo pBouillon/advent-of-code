@@ -16,25 +16,40 @@ public class SolverTest : TestEngine<Solver202115, int[][], long>
         [2, 3, 1, 1, 9, 4, 4, 5, 8, 1],
     ];
 
-    private readonly int[] _shortestPath = [1, 1, 2, 1, 3, 6, 5, 1, 1, 1, 5, 1, 1, 3, 2, 3, 2, 1, 1];
+    private readonly int[] _shortestPath =
+    [
+        1,
+        1,
+        2,
+        1,
+        3,
+        6,
+        5,
+        1,
+        1,
+        1,
+        5,
+        1,
+        1,
+        3,
+        2,
+        3,
+        2,
+        1,
+        1,
+    ];
 
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = _map,
-            Result = _shortestPath.Skip(1).Sum(),
-        },
-        Solution = 373,
-    };
+            Example = new() { Input = _map, Result = _shortestPath.Skip(1).Sum() },
+            Solution = 373,
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = _map,
-            Result = 315,
-        },
-        Solution = 2868,
-    };
+            Example = new() { Input = _map, Result = 315 },
+            Solution = 2868,
+        };
 }

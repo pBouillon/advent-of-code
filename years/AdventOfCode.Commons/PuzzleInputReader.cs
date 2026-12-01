@@ -33,14 +33,14 @@ internal sealed class PuzzleInputReader
     /// <summary>
     /// Creates a reader for an input that only exists as a file, relative to the solver's folder.
     /// </summary>
-    public static PuzzleInputReader ForFile(string inputPath, string solverSourcePath)
-        => new(Resolve(inputPath, solverSourcePath), puzzle: null);
+    public static PuzzleInputReader ForFile(string inputPath, string solverSourcePath) =>
+        new(Resolve(inputPath, solverSourcePath), puzzle: null);
 
     /// <summary>
     /// Creates a reader for a puzzle whose input is downloaded once, next to the solver, then read from there.
     /// </summary>
-    public static PuzzleInputReader ForPuzzle(int year, int day, string solverSourcePath)
-        => new(Resolve($"input.{year}-day{day:00}.txt", solverSourcePath), (year, day));
+    public static PuzzleInputReader ForPuzzle(int year, int day, string solverSourcePath) =>
+        new(Resolve($"input.{year}-day{day:00}.txt", solverSourcePath), (year, day));
 
     /// <summary>
     /// Returns the lines of the input, downloading it first if needed.
@@ -69,7 +69,8 @@ internal sealed class PuzzleInputReader
 
         lock (DownloadLock)
         {
-            if (File.Exists(_path)) return;
+            if (File.Exists(_path))
+                return;
 
             var content = AdventOfCodeClient.DownloadInput(puzzle.Year, puzzle.Day);
 
@@ -84,6 +85,6 @@ internal sealed class PuzzleInputReader
     /// <summary>
     /// Resolves <paramref name="path"/> against the folder of the solver's source file.
     /// </summary>
-    private static string Resolve(string path, string solverSourcePath)
-        => Path.GetFullPath(path, Path.GetDirectoryName(solverSourcePath) ?? AppContext.BaseDirectory);
+    private static string Resolve(string path, string solverSourcePath) =>
+        Path.GetFullPath(path, Path.GetDirectoryName(solverSourcePath) ?? AppContext.BaseDirectory);
 }

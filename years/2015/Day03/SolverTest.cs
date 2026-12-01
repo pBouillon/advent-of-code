@@ -2,23 +2,17 @@
 
 public class SolverTest : TestEngine<Solver201503, string, int>
 {
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = "^v^v^v^v^v",
-            Result = 2,
-        },
-        Solution = 2565,
-    };
+            Example = new() { Input = "^v^v^v^v^v", Result = 2 },
+            Solution = 2565,
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = "^v^v^v^v^v",
-            Result = 11,
-        },
-        Solution = 2639,
-    };
+            Example = new() { Input = "^v^v^v^v^v", Result = 11 },
+            Solution = 2639,
+        };
 }

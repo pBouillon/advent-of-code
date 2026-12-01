@@ -2,12 +2,17 @@
 
 namespace _2022.Day15;
 
-public enum Status { Empty, Sensor, Beacon }
+public enum Status
+{
+    Empty,
+    Sensor,
+    Beacon,
+}
 
 public record Coordinate(int Column, int Depth)
 {
-    public int DistanceTo(Coordinate target)
-        => Math.Abs(Depth - target.Depth) + Math.Abs(Column - target.Column);
+    public int DistanceTo(Coordinate target) =>
+        Math.Abs(Depth - target.Depth) + Math.Abs(Column - target.Column);
 
     public long TuningFrequency => Column * 4_000_000 + Depth;
 }
@@ -16,7 +21,8 @@ public record Sensor(Coordinate Position, Coordinate ClosestBeacon)
 {
     public static readonly Regex ParsingRegexp = new(
         "Sensor at x=(-?\\d+), y=(-?\\d+): closest beacon is at x=(-?\\d+), y=(-?\\d+)",
-        RegexOptions.Compiled);
+        RegexOptions.Compiled
+    );
 
     private readonly int _range = Position.DistanceTo(ClosestBeacon);
 
@@ -24,12 +30,12 @@ public record Sensor(Coordinate Position, Coordinate ClosestBeacon)
 
     public static Sensor FromRaw(string raw)
     {
-        var values = ParsingRegexp.Match(raw)
-                    .Groups
-                    .Cast<Group>()
-                    .Skip(1)
-                    .Select(group => int.Parse(group.Value))
-                    .ToArray();
+        var values = ParsingRegexp
+            .Match(raw)
+            .Groups.Cast<Group>()
+            .Skip(1)
+            .Select(group => int.Parse(group.Value))
+            .ToArray();
 
         var sensorPosition = new Coordinate(values[0], values[1]);
         var closestBeaconPosition = new Coordinate(values[2], values[3]);
@@ -55,8 +61,7 @@ public class Cave
 {
     private readonly List<Sensor> _sensors;
 
-    public Cave(List<Sensor> sensors)
-        => _sensors = sensors;
+    public Cave(List<Sensor> sensors) => _sensors = sensors;
 
     public int GetKnownPositionsAtDepth(int depth)
     {
@@ -110,14 +115,11 @@ public class Cave
     }
 }
 
-public class Solver202215()
-    : Solver<Cave, long>(year: 2022, day: 15)
+public class Solver202215() : Solver<Cave, long>(year: 2022, day: 15)
 {
-    public override long PartOne(Cave input)
-        => input.GetKnownPositionsAtDepth(2_000_000);
+    public override long PartOne(Cave input) => input.GetKnownPositionsAtDepth(2_000_000);
 
-    public override long PartTwo(Cave input)
-        => input.GetTuningFrequencyOfBeacon();
+    public override long PartTwo(Cave input) => input.GetTuningFrequencyOfBeacon();
 
     public override Cave ParseInput(IEnumerable<string> input)
     {

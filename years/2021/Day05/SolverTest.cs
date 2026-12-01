@@ -16,23 +16,17 @@ public class SolverTest : TestEngine<Solver202105, IEnumerable<Range>, int>
         new(new Coordinate(5, 5), new Coordinate(8, 2)),
     ];
 
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = _ranges,
-            Result = 5,
-        },
-        Solution = 6311,
-    };
+            Example = new() { Input = _ranges, Result = 5 },
+            Solution = 6311,
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = _ranges,
-            Result = 12,
-        },
-        Solution = 19929,
-    };
+            Example = new() { Input = _ranges, Result = 12 },
+            Solution = 19929,
+        };
 }

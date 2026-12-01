@@ -2,10 +2,12 @@
 
 public record Coordinate(int X, int Y);
 
-public class Solver202109()
-    : Solver<int[][], long>(year: 2021, day: 09)
+public class Solver202109() : Solver<int[][], long>(year: 2021, day: 09)
 {
-    private static IEnumerable<Coordinate> GetNeighbors(Coordinate coordinate, IReadOnlyList<int[]> grid)
+    private static IEnumerable<Coordinate> GetNeighbors(
+        Coordinate coordinate,
+        IReadOnlyList<int[]> grid
+    )
     {
         var neighbors = new List<Coordinate>();
 
@@ -28,8 +30,8 @@ public class Solver202109()
         return neighbors;
     }
 
-    private static bool IsLowPointCoordinate(Coordinate candidate, IReadOnlyList<int[]> grid)
-        => GetNeighbors(candidate, grid)
+    private static bool IsLowPointCoordinate(Coordinate candidate, IReadOnlyList<int[]> grid) =>
+        GetNeighbors(candidate, grid)
             .All(neighbor => grid[candidate.X][candidate.Y] < grid[neighbor.X][neighbor.Y]);
 
     private static IEnumerable<Coordinate> GetLowestPointsCoordinates(IReadOnlyList<int[]> grid)
@@ -41,15 +43,16 @@ public class Solver202109()
             for (var j = 0; j < grid[i].Length; ++j)
             {
                 var candidate = new Coordinate(i, j);
-                if (IsLowPointCoordinate(candidate, grid)) lowestPointCoordinates.Add(candidate);
+                if (IsLowPointCoordinate(candidate, grid))
+                    lowestPointCoordinates.Add(candidate);
             }
         }
 
         return lowestPointCoordinates;
     }
 
-    public override long PartOne(int[][] input)
-        => GetLowestPointsCoordinates(input)
+    public override long PartOne(int[][] input) =>
+        GetLowestPointsCoordinates(input)
             .Sum(lowestPoint => input[lowestPoint.X][lowestPoint.Y] + 1);
 
     private static IEnumerable<Coordinate> GetBasin(Coordinate lowPoint, IReadOnlyList<int[]> grid)
@@ -72,7 +75,8 @@ public class Solver202109()
 
             visited.Push(candidate);
 
-            if (basin.Contains(candidate) || value == 9) continue;
+            if (basin.Contains(candidate) || value == 9)
+                continue;
 
             basin.Push(candidate);
 
@@ -88,16 +92,15 @@ public class Solver202109()
         return basin;
     }
 
-    public override long PartTwo(int[][] input)
-        => GetLowestPointsCoordinates(input)
+    public override long PartTwo(int[][] input) =>
+        GetLowestPointsCoordinates(input)
             .Select(coordinate => GetBasin(coordinate, input).Count())
             .OrderByDescending(size => size)
             .Take(3)
             .Aggregate(1, (sum, size) => sum * size);
 
-    public override int[][] ParseInput(IEnumerable<string> input)
-        => input.Select(line => line.Select(value => value.ToString())
-                .Select(int.Parse)
-                .ToArray())
+    public override int[][] ParseInput(IEnumerable<string> input) =>
+        input
+            .Select(line => line.Select(value => value.ToString()).Select(int.Parse).ToArray())
             .ToArray();
 }

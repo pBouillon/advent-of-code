@@ -1,5 +1,4 @@
 ﻿using Shouldly;
-
 using Xunit;
 
 namespace AdventOfCode.Commons;
@@ -8,7 +7,7 @@ namespace AdventOfCode.Commons;
 /// Test engine for the implemented <typeparamref name="TSolver"/>
 /// </summary>
 public abstract partial class TestEngine<TSolver, TInput, TResult>
-  where TSolver : Solver<TInput, TResult>, new()
+    where TSolver : Solver<TInput, TResult>, new()
 {
     /// <summary>
     /// The name of the solver, used to prefix skip messages. Static fields of a generic
@@ -56,7 +55,10 @@ public abstract partial class TestEngine<TSolver, TInput, TResult>
     private static void SkipIfSolvedOrDisabled(Puzzle puzzle)
     {
         SkipWhen(IsSolved(puzzle), "Solution already found, test skipped");
-        SkipWhen(puzzle.ShouldSkipTests, "Puzzle.ShouldSkipTests has been set to true, test skipped");
+        SkipWhen(
+            puzzle.ShouldSkipTests,
+            "Puzzle.ShouldSkipTests has been set to true, test skipped"
+        );
     }
 
     /// <summary>
@@ -66,11 +68,17 @@ public abstract partial class TestEngine<TSolver, TInput, TResult>
     private void VerifyParsing(Puzzle puzzle)
     {
         SkipIfSolvedOrDisabled(puzzle);
-        SkipWhen(puzzle.Example.RawInput.Length == 0, "No raw example input provided, test skipped");
+        SkipWhen(
+            puzzle.Example.RawInput.Length == 0,
+            "No raw example input provided, test skipped"
+        );
 
         var result = _solver.ParseInput(puzzle.Example.RawInput);
 
-        result.ShouldBeEquivalentTo(puzzle.Example.Input, Prefixed("Parsed example input is not the expected one"));
+        result.ShouldBeEquivalentTo(
+            puzzle.Example.Input,
+            Prefixed("Parsed example input is not the expected one")
+        );
     }
 
     /// <summary>
@@ -100,7 +108,9 @@ public abstract partial class TestEngine<TSolver, TInput, TResult>
         Assert.Fail(
             Prefixed(
                 $"Your solution is {result}. "
-                + "If this is the correct answer, set it with WithTheActualSolutionBeing({result})"));
+                    + "If this is the correct answer, set it with WithTheActualSolutionBeing({result})"
+            )
+        );
     }
 
     /// <summary>

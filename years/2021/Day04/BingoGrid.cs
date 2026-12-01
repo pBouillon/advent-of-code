@@ -2,15 +2,11 @@
 
 public class BingoGrid
 {
-    private readonly bool[][] _drawn = Enumerable
-        .Range(0, 5)
-        .Select(_ => new bool[5])
-        .ToArray();
+    private readonly bool[][] _drawn = Enumerable.Range(0, 5).Select(_ => new bool[5]).ToArray();
 
     private readonly int[][] _grid;
 
-    public BingoGrid(int[][] grid)
-        => _grid = grid;
+    public BingoGrid(int[][] grid) => _grid = grid;
 
     public void MarkDrawn(int drawn)
     {
@@ -19,7 +15,8 @@ public class BingoGrid
             for (var j = 0; j < _grid.Length; ++j)
             {
                 var number = _grid[i][j];
-                if (number == drawn) _drawn[i][j] = true;
+                if (number == drawn)
+                    _drawn[i][j] = true;
             }
         }
     }
@@ -32,7 +29,8 @@ public class BingoGrid
         {
             for (var j = 0; j < _drawn.Length; ++j)
             {
-                if (!_drawn[i][j]) remainingNumbers.Add(_grid[i][j]);
+                if (!_drawn[i][j])
+                    remainingNumbers.Add(_grid[i][j]);
             }
         }
 
@@ -41,16 +39,17 @@ public class BingoGrid
 
     public bool IsWinning()
     {
-        if (_drawn.Any(row => row.All(drawn => drawn))) return true;
+        if (_drawn.Any(row => row.All(drawn => drawn)))
+            return true;
 
         for (var i = 0; i < _drawn.Length; ++i)
         {
-            if (IsWinningColumn(i)) return true;
+            if (IsWinningColumn(i))
+                return true;
         }
 
         return false;
     }
 
-    private bool IsWinningColumn(int column)
-        => _drawn.All(t => t[column]);
+    private bool IsWinningColumn(int column) => _drawn.All(t => t[column]);
 }

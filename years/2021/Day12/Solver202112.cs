@@ -1,7 +1,6 @@
 ﻿namespace _2021.Day12;
 
-public class Solver202112()
-    : Solver<Dictionary<string, List<string>>, int>(year: 2021, day: 12)
+public class Solver202112() : Solver<Dictionary<string, List<string>>, int>(year: 2021, day: 12)
 {
     private static bool IsBigCave(string cave) => cave.All(char.IsUpper);
 
@@ -11,12 +10,14 @@ public class Solver202112()
     {
         int PathLength(string currentCave, ISet<string> visited)
         {
-            if (currentCave == "end") return 1;
+            if (currentCave == "end")
+                return 1;
 
-            var candidates = from cave in input[currentCave]
-                             let hasBeenVisited = visited.Contains(cave)
-                             where IsBigCave(cave) || !hasBeenVisited
-                             select cave;
+            var candidates =
+                from cave in input[currentCave]
+                let hasBeenVisited = visited.Contains(cave)
+                where IsBigCave(cave) || !hasBeenVisited
+                select cave;
 
             var length = 0;
             foreach (var cave in candidates)
@@ -33,18 +34,22 @@ public class Solver202112()
 
     public override int PartTwo(Dictionary<string, List<string>> input)
     {
-        int PathLength(string currentCave, ISet<string> visited, bool hasAnySmallCaveBeenVisitedTwice = false)
+        int PathLength(
+            string currentCave,
+            ISet<string> visited,
+            bool hasAnySmallCaveBeenVisitedTwice = false
+        )
         {
-            if (currentCave == "end") return 1;
+            if (currentCave == "end")
+                return 1;
 
             var length = 0;
             foreach (var cave in input[currentCave])
             {
                 var canBeVisited = IsBigCave(cave) || !visited.Contains(cave);
 
-                var canBeVisitedTwice = !IsEnding(cave)
-                                        && !IsBigCave(cave)
-                                        && !hasAnySmallCaveBeenVisitedTwice;
+                var canBeVisitedTwice =
+                    !IsEnding(cave) && !IsBigCave(cave) && !hasAnySmallCaveBeenVisitedTwice;
 
                 if (canBeVisited)
                 {
@@ -66,19 +71,21 @@ public class Solver202112()
     public override Dictionary<string, List<string>> ParseInput(IEnumerable<string> input)
     {
         var paths = input.Select(line =>
-            {
-                var path = line.Split('-').ToArray();
-                return new { Source = path[0], Target = path[1] };
-            });
+        {
+            var path = line.Split('-').ToArray();
+            return new { Source = path[0], Target = path[1] };
+        });
 
         var map = new Dictionary<string, List<string>>();
 
         foreach (var path in paths)
         {
-            if (!map.ContainsKey(path.Source)) map[path.Source] = new List<string>();
+            if (!map.ContainsKey(path.Source))
+                map[path.Source] = new List<string>();
             map[path.Source].Add(path.Target);
 
-            if (!map.ContainsKey(path.Target)) map[path.Target] = new List<string>();
+            if (!map.ContainsKey(path.Target))
+                map[path.Target] = new List<string>();
             map[path.Target].Add(path.Source);
         }
 

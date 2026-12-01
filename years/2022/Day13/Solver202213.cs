@@ -15,8 +15,7 @@ public class ScalarNode : INode, IComparable<INode>
 
     public int Value { get; init; }
 
-    public ScalarNode(int value)
-        => Value = value;
+    public ScalarNode(int value) => Value = value;
 
     public ListNode AsListNode()
     {
@@ -26,20 +25,19 @@ public class ScalarNode : INode, IComparable<INode>
         return node;
     }
 
-    public int CompareTo(INode? other)
-        => other switch
+    public int CompareTo(INode? other) =>
+        other switch
         {
             // If both values are integers, the lower integer should come first.
             // If the left integer is lower than the right integer, the inputs
             // are in the right order. If the left integer is higher than the right
             // integer, the inputs are not in the right order
-            ScalarNode scalar => Value == scalar.Value
-                ? 0
-                : Value < scalar.Value
-                    // Left side is smaller, so inputs are in the right order
-                    ? -1
-                    // Right side is smaller, so inputs are not in the right order
-                    : 1,
+            ScalarNode scalar => Value == scalar.Value ? 0
+            : Value < scalar.Value
+                // Left side is smaller, so inputs are in the right order
+                ? -1
+            // Right side is smaller, so inputs are not in the right order
+            : 1,
 
             // If exactly one value is an integer, convert the integer to a list
             // which contains that integer as its only value
@@ -48,8 +46,7 @@ public class ScalarNode : INode, IComparable<INode>
             _ => throw new UnreachableException(),
         };
 
-    public override string ToString()
-        => Value.ToString();
+    public override string ToString() => Value.ToString();
 }
 
 public class ListNode : INode, IComparable<INode>
@@ -70,7 +67,7 @@ public class ListNode : INode, IComparable<INode>
         {
             ListNode list => list,
             ScalarNode scalar => scalar.AsListNode(),
-            _ => throw new UnreachableException()
+            _ => throw new UnreachableException(),
         };
 
         // If both values are lists, compare the first value of each list,
@@ -94,7 +91,7 @@ public class ListNode : INode, IComparable<INode>
         return (leftNodes.Count, rightNodes.Count) switch
         {
             // Right side ran out of items, so inputs are not in the right order
-            ( > 0, 0) => 1,
+            (> 0, 0) => 1,
 
             // Left side ran out of items, so inputs are in the right order
             (0, > 0) => -1,
@@ -104,21 +101,19 @@ public class ListNode : INode, IComparable<INode>
         };
     }
 
-    public override string ToString()
-        => $"[{string.Join(',', Nodes.Select(node => node.ToString()))}]";
+    public override string ToString() =>
+        $"[{string.Join(',', Nodes.Select(node => node.ToString()))}]";
 }
 
 public record Packet(ListNode Left, ListNode Right)
 {
-    public bool IsInOrder()
-        => Left.CompareTo(Right) < 0;
+    public bool IsInOrder() => Left.CompareTo(Right) < 0;
 }
 
-public class Solver202213()
-: Solver<IEnumerable<Packet>, int>(year: 2022, day: 13)
+public class Solver202213() : Solver<IEnumerable<Packet>, int>(year: 2022, day: 13)
 {
-    public override int PartOne(IEnumerable<Packet> input)
-        => input.Select((packet, index) => packet.IsInOrder() ? index + 1 : 0).Sum();
+    public override int PartOne(IEnumerable<Packet> input) =>
+        input.Select((packet, index) => packet.IsInOrder() ? index + 1 : 0).Sum();
 
     public override int PartTwo(IEnumerable<Packet> input)
     {
@@ -140,15 +135,8 @@ public class Solver202213()
     {
         var packetPairs = input
             .Where(line => !string.IsNullOrWhiteSpace(line))
-            .Select((x, i) => new
-            {
-                Pair = i / 2,
-                Value = CreateNodeFrom(x),
-            })
-            .GroupBy(
-                x => x.Pair,
-                x => x.Value,
-                (_, group) => group.ToArray())
+            .Select((x, i) => new { Pair = i / 2, Value = CreateNodeFrom(x) })
+            .GroupBy(x => x.Pair, x => x.Value, (_, group) => group.ToArray())
             .ToArray();
 
         return packetPairs.Select(pair => new Packet(pair[0], pair[1]));

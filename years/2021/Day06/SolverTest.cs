@@ -2,35 +2,37 @@
 
 public class SolverTest : TestEngine<Solver202106, Dictionary<int, long>, long>
 {
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = new()
+            Example = new()
             {
-                { 1, 1 },
-                { 2, 1 },
-                { 3, 2 },
-                { 4, 1 }
+                Input = new()
+                {
+                    { 1, 1 },
+                    { 2, 1 },
+                    { 3, 2 },
+                    { 4, 1 },
+                },
+                Result = 5934,
             },
-            Result = 5934,
-        },
-        Solution = 352872,
-    };
+            Solution = 352872,
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = new()
+            Example = new()
             {
-                { 1, 1 },
-                { 2, 1 },
-                { 3, 2 },
-                { 4, 1 }
+                Input = new()
+                {
+                    { 1, 1 },
+                    { 2, 1 },
+                    { 3, 2 },
+                    { 4, 1 },
+                },
+                Result = 26984457539,
             },
-            Result = 26984457539,
-        },
-        Solution = 1604361182149,
-    };
+            Solution = 1604361182149,
+        };
 }

@@ -1,7 +1,6 @@
 namespace _2025.Day03;
 
-public class Solver202503()
-    : Solver<int[][], long>(year: 2025, day: 03)
+public class Solver202503() : Solver<int[][], long>(year: 2025, day: 03)
 {
     public static long LongestPossibleNumberIn(int[] bank, int finalNumberLength)
     {
@@ -26,45 +25,38 @@ public class Solver202503()
         return result;
     }
 
-    public override long PartOne(int[][] strings)
-        => strings
-            .Select(bank => LongestPossibleNumberIn(bank, finalNumberLength: 2))
-            .Sum();
+    public override long PartOne(int[][] strings) =>
+        strings.Select(bank => LongestPossibleNumberIn(bank, finalNumberLength: 2)).Sum();
 
-    public override long PartTwo(int[][] strings)
-        => strings
-            .Select(bank => LongestPossibleNumberIn(bank, finalNumberLength: 12))
-            .Sum();
+    public override long PartTwo(int[][] strings) =>
+        strings.Select(bank => LongestPossibleNumberIn(bank, finalNumberLength: 12)).Sum();
 
-    public override int[][] ParseInput(IEnumerable<string> input)
-        => [.. input.Select(bank => bank.Select(battery => battery - '0').ToArray())];
+    public override int[][] ParseInput(IEnumerable<string> input) =>
+        [.. input.Select(bank => bank.Select(battery => battery - '0').ToArray())];
 }
 
 public class SolverTest : TestEngine<Solver202503, int[][], long>
 {
-    public override Puzzle PartOne => PuzzleBuilder
-        .FromInput([
-            "987654321111111",
-            "811111111111119",
-            "234234234234278",
-            "818181911112111",
-        ])
-        .ParsedAs([
-            [9, 8, 7, 6, 5, 4, 3, 2, 1, 1, 1, 1, 1, 1, 1],
-            [8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 9],
-            [2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 7, 8],
-            [8, 1, 8, 1, 8, 1, 9, 1, 1, 1, 1, 2, 1, 1, 1],
-        ])
-        .ExpectsResult(357)
-        .WithTheActualSolutionBeing(17_613);
+    public override Puzzle PartOne =>
+        PuzzleBuilder
+            .FromInput(["987654321111111", "811111111111119", "234234234234278", "818181911112111"])
+            .ParsedAs([
+                [9, 8, 7, 6, 5, 4, 3, 2, 1, 1, 1, 1, 1, 1, 1],
+                [8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 9],
+                [2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 7, 8],
+                [8, 1, 8, 1, 8, 1, 9, 1, 1, 1, 1, 2, 1, 1, 1],
+            ])
+            .ExpectsResult(357)
+            .WithTheActualSolutionBeing(17_613);
 
-    public override Puzzle PartTwo => PuzzleBuilder
-        .FromParsedInput([
-            [9, 8, 7, 6, 5, 4, 3, 2, 1, 1, 1, 1, 1, 1, 1],
-            [8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 9],
-            [2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 7, 8],
-            [8, 1, 8, 1, 8, 1, 9, 1, 1, 1, 1, 2, 1, 1, 1],
-        ])
-        .ExpectsResult(3_121_910_778_619)
-        .WithTheActualSolutionBeing(175_304_218_462_560);
+    public override Puzzle PartTwo =>
+        PuzzleBuilder
+            .FromParsedInput([
+                [9, 8, 7, 6, 5, 4, 3, 2, 1, 1, 1, 1, 1, 1, 1],
+                [8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 9],
+                [2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 7, 8],
+                [8, 1, 8, 1, 8, 1, 9, 1, 1, 1, 1, 2, 1, 1, 1],
+            ])
+            .ExpectsResult(3_121_910_778_619)
+            .WithTheActualSolutionBeing(175_304_218_462_560);
 }

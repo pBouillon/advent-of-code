@@ -35,8 +35,9 @@ internal static class AdventOfCodeClient
         if (!response.IsSuccessStatusCode)
         {
             throw new HttpRequestException(
-                $"Could not fetch the input of {year} day {day} ({(int)response.StatusCode} {response.ReasonPhrase}). " +
-                $"Check that the puzzle is unlocked and that {Configuration.CookieEnvironmentVariable} is valid.");
+                $"Could not fetch the input of {year} day {day} ({(int)response.StatusCode} {response.ReasonPhrase}). "
+                    + $"Check that the puzzle is unlocked and that {Configuration.CookieEnvironmentVariable} is valid."
+            );
         }
 
         using var reader = new StreamReader(response.Content.ReadAsStream());
@@ -55,7 +56,10 @@ internal static class AdventOfCodeClient
         };
 
         var client = new HttpClient(handler) { BaseAddress = new Uri(BaseUrl) };
-        client.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", UserAgentResolver.Resolve());
+        client.DefaultRequestHeaders.TryAddWithoutValidation(
+            "User-Agent",
+            UserAgentResolver.Resolve()
+        );
 
         return client;
     }
@@ -72,7 +76,8 @@ internal static class AdventOfCodeClient
         {
             throw new PuzzleInputUnavailableException(
                 $"{Configuration.CookieEnvironmentVariable} is not set, neither as an environment variable nor in a {DotEnv.FileName} file. "
-                + "Set it to your Advent of Code session cookie to fetch your puzzle input.");
+                    + "Set it to your Advent of Code session cookie to fetch your puzzle input."
+            );
         }
 
         var container = new CookieContainer();

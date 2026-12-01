@@ -2,22 +2,19 @@
 
 public static class MatrixExtensions
 {
-    public static int[] GetColumn(this int[,] matrix, int columnNumber)
-        => Enumerable.Range(0, matrix.GetLength(0))
-                .Select(x => matrix[x, columnNumber])
-                .ToArray();
+    public static int[] GetColumn(this int[,] matrix, int columnNumber) =>
+        Enumerable.Range(0, matrix.GetLength(0)).Select(x => matrix[x, columnNumber]).ToArray();
 
-    public static int[] GetRow(this int[,] matrix, int rowNumber)
-        => Enumerable.Range(0, matrix.GetLength(1))
-                .Select(x => matrix[rowNumber, x])
-                .ToArray();
+    public static int[] GetRow(this int[,] matrix, int rowNumber) =>
+        Enumerable.Range(0, matrix.GetLength(1)).Select(x => matrix[rowNumber, x]).ToArray();
 
-    public static bool AreSmallerThan(this IEnumerable<int> trees, int current)
-        => trees.All(tree => tree < current);
+    public static bool AreSmallerThan(this IEnumerable<int> trees, int current) =>
+        trees.All(tree => tree < current);
 
     public static int VisibleFrom(this IEnumerable<int> trees, int current)
     {
-        if (!trees.Any()) return 0;
+        if (!trees.Any())
+            return 0;
 
         var visibleTreesCount = 0;
 
@@ -35,8 +32,7 @@ public static class MatrixExtensions
     }
 }
 
-public class Solver202208()
-    : Solver<int[,], int>(year: 2022, day: 08)
+public class Solver202208() : Solver<int[,], int>(year: 2022, day: 08)
 {
     public override int PartOne(int[,] input)
     {
@@ -76,7 +72,8 @@ public class Solver202208()
 
                 var tree = input[i, j];
 
-                var intVisible = trees.OnTop.AreSmallerThan(tree)
+                var intVisible =
+                    trees.OnTop.AreSmallerThan(tree)
                     || trees.OnRight.AreSmallerThan(tree)
                     || trees.OnBottom.AreSmallerThan(tree)
                     || trees.OnLeft.AreSmallerThan(tree);
@@ -114,7 +111,8 @@ public class Solver202208()
 
                 var tree = input[i, j];
 
-                var scenicScore = trees.OnTop.VisibleFrom(tree)
+                var scenicScore =
+                    trees.OnTop.VisibleFrom(tree)
                     * trees.OnBottom.VisibleFrom(tree)
                     * trees.OnRight.VisibleFrom(tree)
                     * trees.OnLeft.VisibleFrom(tree);
@@ -129,9 +127,7 @@ public class Solver202208()
     public override int[,] ParseInput(IEnumerable<string> input)
     {
         var forest = input
-            .Select(row => row.ToCharArray()
-                .Select(x => int.Parse(x.ToString()))
-                .ToArray())
+            .Select(row => row.ToCharArray().Select(x => int.Parse(x.ToString())).ToArray())
             .ToArray();
 
         var length = forest.Length;

@@ -2,10 +2,8 @@
 
 public record Coordinate(int X, int Y);
 
-public class Solver201503()
-    : Solver<string, int>(year: 2015, day: 03)
+public class Solver201503() : Solver<string, int>(year: 2015, day: 03)
 {
-
     private static HashSet<Coordinate> GetVisitedHouses(string input)
     {
         var currentCoordinate = new Coordinate(0, 0);
@@ -28,18 +26,19 @@ public class Solver201503()
         return visited;
     }
 
-    public override int PartOne(string input)
-        => GetVisitedHouses(input).Count;
+    public override int PartOne(string input) => GetVisitedHouses(input).Count;
 
     public override int PartTwo(string input)
     {
-        var santaPath = string.Join(string.Empty, input
-            .ToCharArray()
-            .Where((direction, index) => index % 2 != 0));
+        var santaPath = string.Join(
+            string.Empty,
+            input.ToCharArray().Where((direction, index) => index % 2 != 0)
+        );
 
-        var robotPath = string.Join(string.Empty, input
-            .ToCharArray()
-            .Where((direction, index) => index % 2 == 0));
+        var robotPath = string.Join(
+            string.Empty,
+            input.ToCharArray().Where((direction, index) => index % 2 == 0)
+        );
 
         var visitedHouses = GetVisitedHouses(santaPath);
         visitedHouses.UnionWith(GetVisitedHouses(robotPath));
@@ -47,6 +46,5 @@ public class Solver201503()
         return visitedHouses.Count;
     }
 
-    public override string ParseInput(IEnumerable<string> input)
-        => input.First();
+    public override string ParseInput(IEnumerable<string> input) => input.First();
 }

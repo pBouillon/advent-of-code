@@ -2,8 +2,7 @@
 
 namespace _2021.Day04;
 
-public class Solver202104()
-    : Solver<(IEnumerable<int>, BingoGrid[]), int>(year: 2021, day: 04)
+public class Solver202104() : Solver<(IEnumerable<int>, BingoGrid[]), int>(year: 2021, day: 04)
 {
     public override int PartOne((IEnumerable<int>, BingoGrid[]) input)
     {
@@ -28,9 +27,7 @@ public class Solver202104()
     {
         var (drawn, grids) = input;
 
-        var gridNotWonOffsets = Enumerable
-            .Range(0, grids.Length)
-            .ToList();
+        var gridNotWonOffsets = Enumerable.Range(0, grids.Length).ToList();
 
         foreach (var number in drawn)
         {
@@ -57,17 +54,10 @@ public class Solver202104()
     {
         var raw = input.Where(line => !string.IsNullOrWhiteSpace(line)).ToList();
 
-        var drawn = raw
-            .First()
-            .Split(",")
-            .Select(int.Parse);
+        var drawn = raw.First().Split(",").Select(int.Parse);
 
-        var numbers = raw
-            .Skip(1)
-            .Select(line => Regex
-                .Split(line.Trim(), @"\s+")
-                .Select(int.Parse)
-                .ToArray())
+        var numbers = raw.Skip(1)
+            .Select(line => Regex.Split(line.Trim(), @"\s+").Select(int.Parse).ToArray())
             .ToArray();
 
         var grids = Enumerable

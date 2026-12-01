@@ -14,23 +14,17 @@ public class SolverTest : TestEngine<Solver202209, IEnumerable<Motion>, int>
         new(Direction.Right, 2),
     ];
 
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = _motions,
-            Result = 13,
-        },
-        Solution = 5930,
-    };
+            Example = new() { Input = _motions, Result = 13 },
+            Solution = 5930,
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = _motions,
-            Result = 1,
-        },
-        Solution = 2443,
-    };
+            Example = new() { Input = _motions, Result = 1 },
+            Solution = 2443,
+        };
 }

@@ -1,7 +1,6 @@
 ﻿namespace _2021.Day03;
 
-public class Solver202103()
-    : Solver<string[], int>(year: 2021, day: 03)
+public class Solver202103() : Solver<string[], int>(year: 2021, day: 03)
 {
     public override int PartOne(string[] input)
     {
@@ -10,9 +9,7 @@ public class Solver202103()
 
         for (var i = 0; i < input[0].Length; ++i)
         {
-            var zeroes = input
-                .Select(row => row[i])
-                .Count(value => value == '0');
+            var zeroes = input.Select(row => row[i]).Count(value => value == '0');
 
             if (zeroes > input.Length / 2)
             {
@@ -33,7 +30,8 @@ public class Solver202103()
     {
         static string PartTwoRecurs(bool searchOxygen, string[] input, int offset = 0)
         {
-            if (input.Length == 1) return input[0];
+            if (input.Length == 1)
+                return input[0];
 
             var zeroes = input.Count(row => row[offset] == '0');
 
@@ -42,9 +40,7 @@ public class Solver202103()
 
             var symbol = searchOxygen ? mostCommon : leastCommon;
 
-            var filtered = input
-                .Where(row => row[offset] == symbol)
-                .ToArray();
+            var filtered = input.Where(row => row[offset] == symbol).ToArray();
 
             return PartTwoRecurs(searchOxygen, filtered, ++offset);
         }
@@ -55,6 +51,5 @@ public class Solver202103()
         return Convert.ToInt32(oxygen, 2) * Convert.ToInt32(co2, 2);
     }
 
-    public override string[] ParseInput(IEnumerable<string> input)
-        => input.ToArray();
+    public override string[] ParseInput(IEnumerable<string> input) => input.ToArray();
 }

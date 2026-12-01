@@ -20,24 +20,22 @@ public class SolverTest : TestEngine<Solver202215, Cave, long>
         "Sensor at x=20, y=1: closest beacon is at x=15, y=3",
     };
 
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = new Solver202215().ParseInput(_rawInput),
-            // The solver will run for y = 2_000_000 which makes 0 with the example
-            Result = 0,
-        },
-        Solution = 4793062,
-    };
+            Example = new()
+            {
+                Input = new Solver202215().ParseInput(_rawInput),
+                // The solver will run for y = 2_000_000 which makes 0 with the example
+                Result = 0,
+            },
+            Solution = 4793062,
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = new Solver202215().ParseInput(_rawInput),
-            Result = 56000011,
-        },
-        Solution = 0,
-    };
+            Example = new() { Input = new Solver202215().ParseInput(_rawInput), Result = 56000011 },
+            Solution = 0,
+        };
 }

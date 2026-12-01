@@ -2,7 +2,11 @@
 
 namespace _2021.Day13;
 
-public enum Axis { X, Y }
+public enum Axis
+{
+    X,
+    Y,
+}
 
 public record Coordinate(int X, int Y);
 
@@ -22,29 +26,42 @@ public class Solver202113()
         { "111100010010010010001111", "Z" },
     };
 
-    private static ISet<Coordinate> GetPointsAfterFolds(ISet<Coordinate> points, IEnumerable<FoldingInstruction> instructions)
-        => instructions.Aggregate(
-            points,
-            (current, instruction) => instruction.Direction switch
+    private static ISet<Coordinate> GetPointsAfterFolds(
+        ISet<Coordinate> points,
+        IEnumerable<FoldingInstruction> instructions
+    ) =>
+        instructions.Aggregate(points, (current, instruction) =>
+            instruction.Direction switch
             {
-                Axis.X => current.Select(point => point.X > instruction.Offset
-                        ? point with { X = 2 * instruction.Offset - point.X }
-                        : point)
+                Axis.X => current
+                    .Select(point =>
+                        point.X > instruction.Offset
+                            ? point with
+                            {
+                                X = 2 * instruction.Offset - point.X,
+                            }
+                            : point
+                    )
                     .ToHashSet(),
-                Axis.Y => current.Select(point => point.Y > instruction.Offset
-                        ? point with { Y = 2 * instruction.Offset - point.Y }
-                        : point)
+                Axis.Y => current
+                    .Select(point =>
+                        point.Y > instruction.Offset
+                            ? point with
+                            {
+                                Y = 2 * instruction.Offset - point.Y,
+                            }
+                            : point
+                    )
                     .ToHashSet(),
-                _ => throw new ArgumentOutOfRangeException()
-            });
+                _ => throw new ArgumentOutOfRangeException(),
+            }
+        );
 
     public override string PartOne((ISet<Coordinate>, IEnumerable<FoldingInstruction>) input)
     {
         var (points, instructions) = input;
 
-        return GetPointsAfterFolds(points, instructions.Take(1))
-            .Count
-            .ToString();
+        return GetPointsAfterFolds(points, instructions.Take(1)).Count.ToString();
     }
 
     private string InterpretLetterAt(int index, ICollection<Coordinate> points)
@@ -64,9 +81,7 @@ public class Solver202113()
         {
             for (var x = padding; x < letterSpace.Length + padding; ++x)
             {
-                hash += points.Contains(new Coordinate(x, y))
-                    ? "1"
-                    : "0";
+                hash += points.Contains(new Coordinate(x, y)) ? "1" : "0";
             }
         }
 
@@ -79,42 +94,42 @@ public class Solver202113()
 
         points = GetPointsAfterFolds(points, instructions);
 
-        return Enumerable.Range(0, 8)
-            .Aggregate(
-                string.Empty,
-                (current, next) => current + InterpretLetterAt(next, points));
+        return Enumerable
+            .Range(0, 8)
+            .Aggregate(string.Empty, (current, next) => current + InterpretLetterAt(next, points));
     }
 
-    public override (ISet<Coordinate>, IEnumerable<FoldingInstruction>) ParseInput(IEnumerable<string> input)
+    public override (ISet<Coordinate>, IEnumerable<FoldingInstruction>) ParseInput(
+        IEnumerable<string> input
+    )
     {
         var content = input.ToList();
 
-        var points = content.TakeWhile(line => !string.IsNullOrWhiteSpace(line))
+        var points = content
+            .TakeWhile(line => !string.IsNullOrWhiteSpace(line))
             .Select(line =>
             {
-                var split = line
-                    .Split(',')
-                    .Select(int.Parse)
-                    .ToArray();
+                var split = line.Split(',').Select(int.Parse).ToArray();
 
                 return new Coordinate(split[0], split[1]);
             })
             .ToHashSet();
 
-        var instructions = content.SkipWhile(line => string.IsNullOrEmpty(line) || char.IsDigit(line[0]))
+        var instructions = content
+            .SkipWhile(line => string.IsNullOrEmpty(line) || char.IsDigit(line[0]))
             .Select(line =>
             {
                 var matches = Regex
                     .Match(line, @"fold along ([xy])=(\d+)")
-                    .Groups
-                    .Cast<Group>()
+                    .Groups.Cast<Group>()
                     .Skip(1)
                     .Select(group => group.Value)
                     .ToArray();
 
                 return new FoldingInstruction(
                     matches[0] == "x" ? Axis.X : Axis.Y,
-                    int.Parse(matches[1]));
+                    int.Parse(matches[1])
+                );
             });
 
         return (points, instructions);

@@ -22,23 +22,17 @@ public class SolverTest : TestEngine<Solver202114, (string, Dictionary<string, s
         { "CN", "C" },
     };
 
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = ("NNCB", _insertions),
-            Result = 1588,
-        },
-        Solution = 3048,
-    };
+            Example = new() { Input = ("NNCB", _insertions), Result = 1588 },
+            Solution = 3048,
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = ("NNCB", _insertions),
-            Result = 2188189693529,
-        },
-        Solution = 3288891573057,
-    };
+            Example = new() { Input = ("NNCB", _insertions), Result = 2188189693529 },
+            Solution = 3288891573057,
+        };
 }

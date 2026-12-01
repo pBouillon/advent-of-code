@@ -24,8 +24,7 @@ public class Monkey
         _inspect = inspect;
     }
 
-    public void Receive(Item item)
-        => _items.Enqueue(item);
+    public void Receive(Item item) => _items.Enqueue(item);
 
     public Queue<Throw> PlayTurn(bool canBeBored = true)
     {
@@ -56,41 +55,36 @@ public class Monkey
 
         return item with
         {
-            WorryLevel = _inspect(item)
+            WorryLevel = _inspect(item),
         };
     }
 
-    private static Item GetBoredOf(Item item)
-        => item with
+    private static Item GetBoredOf(Item item) =>
+        item with
         {
             WorryLevel = (ulong)Math.Floor(item.WorryLevel / 3d),
         };
 
-    public override string ToString()
-        => $"Inspected: {InspectedItems} - Items: "
-            + string.Join(", ", _items.Select(i => i.WorryLevel));
+    public override string ToString() =>
+        $"Inspected: {InspectedItems} - Items: "
+        + string.Join(", ", _items.Select(i => i.WorryLevel));
 }
 
 public class Monkeys
 {
     private readonly Dictionary<int, Monkey> _monkeys = new();
 
-    public ulong MonkeyBusiness
-        => _monkeys.Values
-            .Select(monkey => monkey.InspectedItems)
+    public ulong MonkeyBusiness =>
+        _monkeys
+            .Values.Select(monkey => monkey.InspectedItems)
             .OrderByDescending(inspectedItems => inspectedItems)
             .Take(2)
-            .Aggregate(
-                1uL,
-                (count, inspectedItems) => count * inspectedItems);
+            .Aggregate(1uL, (count, inspectedItems) => count * inspectedItems);
 
-    public void Add(int id, Monkey monkey)
-        => _monkeys.Add(id, monkey);
+    public void Add(int id, Monkey monkey) => _monkeys.Add(id, monkey);
 
-    public void PlayRounds(int count, bool canBeBored = true)
-        => Enumerable.Range(0, count)
-            .ToList()
-            .ForEach(_ => PlayRound(canBeBored));
+    public void PlayRounds(int count, bool canBeBored = true) =>
+        Enumerable.Range(0, count).ToList().ForEach(_ => PlayRound(canBeBored));
 
     public void PlayRound(bool canBeBored = true)
     {
@@ -106,8 +100,7 @@ public class Monkeys
     }
 }
 
-public class Solver202211()
-    : Solver<Monkeys, ulong>(year: 2022, day: 11)
+public class Solver202211() : Solver<Monkeys, ulong>(year: 2022, day: 11)
 {
     public override ulong PartOne(Monkeys monkeys)
     {
@@ -127,30 +120,19 @@ public class Solver202211()
 
         var monkeyDefinitions = input
             .Where(line => !string.IsNullOrWhiteSpace(line))
-            .Select((x, i) => new
-            {
-                Key = i / monkeyDefinitionLenght,
-                Value = x,
-            })
-            .GroupBy(
-                x => x.Key,
-                x => x.Value,
-                (_, group) => group.ToArray())
+            .Select((x, i) => new { Key = i / monkeyDefinitionLenght, Value = x })
+            .GroupBy(x => x.Key, x => x.Value, (_, group) => group.ToArray())
             .ToArray();
 
-        static IEnumerable<long> GetNumbersIn(string line)
-            => Regex.Matches(line, @"\d+")
-                .OfType<Match>()
-                .Select(m => long.Parse(m.Value));
+        static IEnumerable<long> GetNumbersIn(string line) =>
+            Regex.Matches(line, @"\d+").OfType<Match>().Select(m => long.Parse(m.Value));
 
         // Compute the divider
-        static int MonkeyDivider(string[] definition)
-            => (int)GetNumbersIn(definition[3]).First();
+        static int MonkeyDivider(string[] definition) => (int)GetNumbersIn(definition[3]).First();
 
-        var divider = monkeyDefinitions.Select(MonkeyDivider)
-            .Aggregate(
-                1uL,
-                (divider, monkeyDivider) => divider * (ulong)monkeyDivider);
+        var divider = monkeyDefinitions
+            .Select(MonkeyDivider)
+            .Aggregate(1uL, (divider, monkeyDivider) => divider * (ulong)monkeyDivider);
 
         // Create the monkeys from the definition and the divider
         static (int, Monkey) CreateMonkeyFrom(string[] definition, ulong divider)
@@ -164,9 +146,8 @@ public class Solver202211()
             var ifTrue = (int)GetNumbersIn(definition[4]).First();
             var ifFalse = (int)GetNumbersIn(definition[5]).First();
 
-            Func<Item, int> @throw = (item) => item.WorryLevel % (ulong)divisibleBy == 0
-                ? ifTrue
-                : ifFalse;
+            Func<Item, int> @throw = (item) =>
+                item.WorryLevel % (ulong)divisibleBy == 0 ? ifTrue : ifFalse;
 
             // Inspection
             var operation = definition[2].Split(" = ")[1];
@@ -174,22 +155,18 @@ public class Solver202211()
 
             Func<Item, ulong> inspect = (item) =>
             {
-                var left = parsed[0] == "old"
-                    ? item.WorryLevel
-                    : ulong.Parse(parsed[0]);
+                var left = parsed[0] == "old" ? item.WorryLevel : ulong.Parse(parsed[0]);
 
-                var right = parsed[2] == "old"
-                    ? item.WorryLevel
-                    : ulong.Parse(parsed[2]);
+                var right = parsed[2] == "old" ? item.WorryLevel : ulong.Parse(parsed[2]);
 
                 return parsed[1] switch
-                {
-                    "+" => left + right,
-                    "-" => left - right,
-                    "*" => left * right,
-                    "/" => left / right,
-                    _ => throw new ArgumentException(),
-                } % divider;
+                    {
+                        "+" => left + right,
+                        "-" => left - right,
+                        "*" => left * right,
+                        "/" => left / right,
+                        _ => throw new ArgumentException(),
+                    } % divider;
             };
 
             // Result
@@ -199,7 +176,9 @@ public class Solver202211()
             return (id, monkey);
         }
 
-        var createdMonkeys = monkeyDefinitions.Select(definition => CreateMonkeyFrom(definition, divider));
+        var createdMonkeys = monkeyDefinitions.Select(definition =>
+            CreateMonkeyFrom(definition, divider)
+        );
 
         var monkeys = new Monkeys();
 

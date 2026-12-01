@@ -4,23 +4,17 @@ namespace _2015.Day04;
 
 public class SolverTest : TestEngine<Solver201504, string, int>
 {
-    public override Puzzle PartOne => new()
-    {
-        Example = new()
+    public override Puzzle PartOne =>
+        new()
         {
-            Input = "abcdef",
-            Result = 609043,
-        },
-        Solution = 254575,
-    };
+            Example = new() { Input = "abcdef", Result = 609043 },
+            Solution = 254575,
+        };
 
-    public override Puzzle PartTwo => new()
-    {
-        Example = new()
+    public override Puzzle PartTwo =>
+        new()
         {
-            Input = "abcdef",
-            Result = 6742839,
-        },
-        Solution = 1038736,
-    };
+            Example = new() { Input = "abcdef", Result = 6742839 },
+            Solution = 1038736,
+        };
 }

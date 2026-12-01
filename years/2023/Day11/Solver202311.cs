@@ -2,25 +2,19 @@
 
 namespace _2023.Day11;
 
-public class Solver202311()
-    : Solver<Image, long>(year: 2023, day: 11)
+public class Solver202311() : Solver<Image, long>(year: 2023, day: 11)
 {
-    public override long PartOne(Image image)
-        => image
+    public override long PartOne(Image image) =>
+        image
             .GetDistanceBetweenGalaxies(expansionWidth: 2)
-            .Aggregate(
-                seed: 0L,
-                (acc, distance) => acc + distance.Value);
+            .Aggregate(seed: 0L, (acc, distance) => acc + distance.Value);
 
-    public override long PartTwo(Image image)
-        => image
+    public override long PartTwo(Image image) =>
+        image
             .GetDistanceBetweenGalaxies(expansionWidth: 1_000_000)
-            .Aggregate(
-                seed: 0L,
-                (acc, distance) => acc + distance.Value);
+            .Aggregate(seed: 0L, (acc, distance) => acc + distance.Value);
 
-    public override Image ParseInput(IEnumerable<string> input)
-        => new(input.ParseMatrix());
+    public override Image ParseInput(IEnumerable<string> input) => new(input.ParseMatrix());
 }
 
 public class Image(IDictionary<Coordinate, char> initialImage)
@@ -35,30 +29,35 @@ public class Image(IDictionary<Coordinate, char> initialImage)
     public int[] ExpendedRowIndexes { get; init; } = ExtractExpendedRowIndexes(initialImage);
     public int[] ExpendedColumnIndexes { get; init; } = ExtractExpendedColumnIndexes(initialImage);
 
-    private static IDictionary<int, Coordinate> LocateGalaxies(IDictionary<Coordinate, char> initialImage)
+    private static IDictionary<int, Coordinate> LocateGalaxies(
+        IDictionary<Coordinate, char> initialImage
+    )
     {
         var galaxies = new Dictionary<int, Coordinate>();
 
-        initialImage.TraverseMatrix((coordinate, value) =>
-        {
-            if (value == Pixel.EmptySpace) return;
+        initialImage.TraverseMatrix(
+            (coordinate, value) =>
+            {
+                if (value == Pixel.EmptySpace)
+                    return;
 
-            var index = galaxies.Count + 1;
-            galaxies.Add(index, coordinate);
-        });
+                var index = galaxies.Count + 1;
+                galaxies.Add(index, coordinate);
+            }
+        );
 
         return galaxies;
     }
 
-    private static int[] ExtractExpendedRowIndexes(IDictionary<Coordinate, char> initialImage)
-        => initialImage
+    private static int[] ExtractExpendedRowIndexes(IDictionary<Coordinate, char> initialImage) =>
+        initialImage
             .GroupBy(coordinate => coordinate.Key.Y)
             .Where(group => group.All(coordinate => coordinate.Value != Pixel.Galaxy))
             .Select(group => group.Key)
             .ToArray();
 
-    private static int[] ExtractExpendedColumnIndexes(IDictionary<Coordinate, char> initialImage)
-        => initialImage
+    private static int[] ExtractExpendedColumnIndexes(IDictionary<Coordinate, char> initialImage) =>
+        initialImage
             .GroupBy(coordinate => coordinate.Key.X)
             .Where(group => group.All(coordinate => coordinate.Value != Pixel.Galaxy))
             .Select(group => group.Key)
@@ -66,7 +65,8 @@ public class Image(IDictionary<Coordinate, char> initialImage)
 
     public IDictionary<(int, int), long> GetDistanceBetweenGalaxies(int expansionWidth)
     {
-        var galaxyPairs = Enumerable.Range(1, Galaxies.Count)
+        var galaxyPairs = Enumerable
+            .Range(1, Galaxies.Count)
             .SelectMany(i => Enumerable.Range(i + 1, Galaxies.Count - i), (i, j) => (i, j));
 
         return galaxyPairs.ToDictionary(
@@ -88,11 +88,11 @@ public class Image(IDictionary<Coordinate, char> initialImage)
                     })
                     + ExpendedRowIndexes.Count(row =>
                     {
-                        return row > current.Y && row < other.Y
-                            || row < current.Y && row > other.Y;
+                        return row > current.Y && row < other.Y || row < current.Y && row > other.Y;
                     });
 
                 return distance + expandedSpacesCrossed * (expansionWidth - 1);
-            });
+            }
+        );
     }
 }

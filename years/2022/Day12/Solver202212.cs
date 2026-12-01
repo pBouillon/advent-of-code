@@ -48,31 +48,25 @@ public class ElevationMap
 {
     private readonly List<Edge> _edges = new();
 
-    public Edge Source
-        => _edges.First(edge => edge.IsStartingEdge);
+    public Edge Source => _edges.First(edge => edge.IsStartingEdge);
 
-    public Edge Target
-        => _edges.First(edge => edge.IsEndingEdge);
+    public Edge Target => _edges.First(edge => edge.IsEndingEdge);
 
-    public ElevationMap(IEnumerable<Edge> edges)
-        => _edges = edges.ToList();
+    public ElevationMap(IEnumerable<Edge> edges) => _edges = edges.ToList();
 
     public int FindShortestPathLength(Edge from, char toAnyElevationOf)
     {
         var distanceTo = _edges.ToDictionary(
             edge => edge.Coordinate,
-            edge => edge.Coordinate == from.Coordinate
-                ? 0
-                : int.MaxValue);
+            edge => edge.Coordinate == from.Coordinate ? 0 : int.MaxValue
+        );
 
         var visited = new HashSet<Coordinate>();
         var toVisit = _edges.ToList();
 
         while (toVisit.Any())
         {
-            var next = toVisit
-                .OrderBy(edge => distanceTo[edge.Coordinate])
-                .First();
+            var next = toVisit.OrderBy(edge => distanceTo[edge.Coordinate]).First();
 
             if (next.ElevationLevel == toAnyElevationOf)
             {
@@ -81,12 +75,11 @@ public class ElevationMap
 
             visited.Add(next.Coordinate);
 
-            toVisit = toVisit
-                .Where(edge => edge.Coordinate != next.Coordinate)
-                .ToList();
+            toVisit = toVisit.Where(edge => edge.Coordinate != next.Coordinate).ToList();
 
             var isParentReacheable = distanceTo[next.Coordinate] != int.MaxValue;
-            if (!isParentReacheable) continue;
+            if (!isParentReacheable)
+                continue;
 
             var neighbors = next.ReacheableFrom.Where(node => !visited.Contains(node.Coordinate));
 
@@ -113,9 +106,8 @@ public class ElevationMap
         // Initialization
         var distanceTo = _edges.ToDictionary(
             edge => edge.Coordinate,
-            edge => edge.Coordinate == from.Coordinate
-                ? 0
-                : int.MaxValue);
+            edge => edge.Coordinate == from.Coordinate ? 0 : int.MaxValue
+        );
 
         // Traversal
         var visited = new HashSet<Coordinate>();
@@ -124,19 +116,16 @@ public class ElevationMap
         while (toVisit.Any())
         {
             // Get the closest node and remove it from the ones to visit
-            var next = toVisit
-                .OrderBy(edge => distanceTo[edge.Coordinate])
-                .First();
+            var next = toVisit.OrderBy(edge => distanceTo[edge.Coordinate]).First();
 
             visited.Add(next.Coordinate);
 
-            toVisit = toVisit
-                .Where(edge => edge.Coordinate != next.Coordinate)
-                .ToList();
+            toVisit = toVisit.Where(edge => edge.Coordinate != next.Coordinate).ToList();
 
             // Update the distance of each neighbors
             var isParentReacheable = distanceTo[next.Coordinate] != int.MaxValue;
-            if (!isParentReacheable) continue;
+            if (!isParentReacheable)
+                continue;
 
             var neighbors = next.Neighbors.Where(node => !visited.Contains(node.Coordinate));
 
@@ -159,14 +148,13 @@ public class ElevationMap
     }
 }
 
-public class Solver202212()
-    : Solver<ElevationMap, int>(year: 2022, day: 12)
+public class Solver202212() : Solver<ElevationMap, int>(year: 2022, day: 12)
 {
-    public override int PartOne(ElevationMap input)
-        => input.FindShortestPathLength(from: input.Source, to: input.Target);
+    public override int PartOne(ElevationMap input) =>
+        input.FindShortestPathLength(from: input.Source, to: input.Target);
 
-    public override int PartTwo(ElevationMap input)
-        => input.FindShortestPathLength(from: input.Target, toAnyElevationOf: 'a');
+    public override int PartTwo(ElevationMap input) =>
+        input.FindShortestPathLength(from: input.Target, toAnyElevationOf: 'a');
 
     public override ElevationMap ParseInput(IEnumerable<string> input)
     {

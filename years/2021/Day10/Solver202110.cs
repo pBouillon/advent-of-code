@@ -1,7 +1,6 @@
 ﻿namespace _2021.Day10;
 
-public class Solver202110()
-    : Solver<IEnumerable<string>, long>(year: 2021, day: 10)
+public class Solver202110() : Solver<IEnumerable<string>, long>(year: 2021, day: 10)
 {
     private readonly IDictionary<char, char> _closingSymbols = new Dictionary<char, char>
     {
@@ -54,33 +53,37 @@ public class Solver202110()
         return autocomplete;
     }
 
-    public override long PartOne(IEnumerable<string> input)
-        => input
+    public override long PartOne(IEnumerable<string> input) =>
+        input
             .Select(GetCorruptingChar)
-            .Sum(corruptingChar => corruptingChar switch
-            {
-                ')' => 3,
-                ']' => 57,
-                '}' => 1197,
-                '>' => 25137,
-                _ => 0,
-            });
+            .Sum(corruptingChar =>
+                corruptingChar switch
+                {
+                    ')' => 3,
+                    ']' => 57,
+                    '}' => 1197,
+                    '>' => 25137,
+                    _ => 0,
+                }
+            );
 
     public override long PartTwo(IEnumerable<string> input)
     {
         var scores = input
             .Where(line => GetCorruptingChar(line) is null)
             .Select(GetAutocompleteFor)
-            .Select(autocomplete => autocomplete.Aggregate(
-                0L,
-                (score, @char) => 5 * score + @char switch
-                {
-                    ')' => 1,
-                    ']' => 2,
-                    '}' => 3,
-                    '>' => 4,
-                    _ => 0,
-                })
+            .Select(autocomplete =>
+                autocomplete.Aggregate(0L, (score, @char) =>
+                    5 * score
+                    + @char switch
+                    {
+                        ')' => 1,
+                        ']' => 2,
+                        '}' => 3,
+                        '>' => 4,
+                        _ => 0,
+                    }
+                )
             )
             .OrderBy(score => score)
             .ToArray();
@@ -88,6 +91,5 @@ public class Solver202110()
         return scores[scores.Length / 2];
     }
 
-    public override IEnumerable<string> ParseInput(IEnumerable<string> input)
-        => input;
+    public override IEnumerable<string> ParseInput(IEnumerable<string> input) => input;
 }

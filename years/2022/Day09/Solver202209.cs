@@ -4,9 +4,9 @@ namespace _2022.Day09;
 
 public enum Direction
 {
-    Right, 
-    Left, 
-    Up, 
+    Right,
+    Left,
+    Up,
     Down,
 }
 
@@ -16,8 +16,8 @@ public record Coordinate(int X, int Y)
 {
     public static readonly Coordinate Origin = new(0, 0);
 
-    public Coordinate MovedToThe(Direction direction)
-        => direction switch
+    public Coordinate MovedToThe(Direction direction) =>
+        direction switch
         {
             Direction.Right => this with { X = X + 1 },
             Direction.Left => this with { X = X - 1 },
@@ -30,18 +30,16 @@ public record Coordinate(int X, int Y)
     {
         var directions = new List<Direction>();
 
-        var distanceTo = new
-        {
-            X = target.X - X,
-            Y = target.Y - Y,
-        };
+        var distanceTo = new { X = target.X - X, Y = target.Y - Y };
 
         if (distanceTo.X < -1)
         {
             directions.Add(Direction.Left);
 
-            if (distanceTo.Y < 0) directions.Add(Direction.Down);
-            if (distanceTo.Y > 0) directions.Add(Direction.Up);
+            if (distanceTo.Y < 0)
+                directions.Add(Direction.Down);
+            if (distanceTo.Y > 0)
+                directions.Add(Direction.Up);
 
             return directions;
         }
@@ -50,8 +48,10 @@ public record Coordinate(int X, int Y)
         {
             directions.Add(Direction.Right);
 
-            if (distanceTo.Y < 0) directions.Add(Direction.Down);
-            if (distanceTo.Y > 0) directions.Add(Direction.Up);
+            if (distanceTo.Y < 0)
+                directions.Add(Direction.Down);
+            if (distanceTo.Y > 0)
+                directions.Add(Direction.Up);
 
             return directions;
         }
@@ -60,8 +60,10 @@ public record Coordinate(int X, int Y)
         {
             directions.Add(Direction.Down);
 
-            if (distanceTo.X < 0) directions.Add(Direction.Left);
-            if (distanceTo.X > 0) directions.Add(Direction.Right);
+            if (distanceTo.X < 0)
+                directions.Add(Direction.Left);
+            if (distanceTo.X > 0)
+                directions.Add(Direction.Right);
 
             return directions;
         }
@@ -70,8 +72,10 @@ public record Coordinate(int X, int Y)
         {
             directions.Add(Direction.Up);
 
-            if (distanceTo.X < 0) directions.Add(Direction.Left);
-            if (distanceTo.X > 0) directions.Add(Direction.Right);
+            if (distanceTo.X < 0)
+                directions.Add(Direction.Left);
+            if (distanceTo.X > 0)
+                directions.Add(Direction.Right);
 
             return directions;
         }
@@ -88,8 +92,8 @@ public class Knot
 
     public int VisitedCoordinatesCount => _visited.Count;
 
-    public IEnumerable<Direction> MovementsToReach(Knot target)
-        => Coordinate.MovementsToReach(target.Coordinate);
+    public IEnumerable<Direction> MovementsToReach(Knot target) =>
+        Coordinate.MovementsToReach(target.Coordinate);
 
     public void MoveTo(IEnumerable<Direction> directions)
     {
@@ -110,13 +114,10 @@ public class Rope
 
     public Knot Tail => _knots[^1];
 
-    public Rope(int knotsCount)
-        => _knots = Enumerable.Range(0, knotsCount)
-            .Select(_ => new Knot())
-            .ToArray();
+    public Rope(int knotsCount) =>
+        _knots = Enumerable.Range(0, knotsCount).Select(_ => new Knot()).ToArray();
 
-    public void Apply(IEnumerable<Motion> motions)
-        => motions.ToList().ForEach(Apply);
+    public void Apply(IEnumerable<Motion> motions) => motions.ToList().ForEach(Apply);
 
     public void Apply(Motion motion)
     {
@@ -141,8 +142,7 @@ public class Rope
     }
 }
 
-public class Solver202209()
-    : Solver<IEnumerable<Motion>, int>(year: 2022, day: 09)
+public class Solver202209() : Solver<IEnumerable<Motion>, int>(year: 2022, day: 09)
 {
     public override int PartOne(IEnumerable<Motion> input)
     {
@@ -160,8 +160,8 @@ public class Solver202209()
         return rope.Tail.VisitedCoordinatesCount;
     }
 
-    public override IEnumerable<Motion> ParseInput(IEnumerable<string> input)
-        => input.Select(motion =>
+    public override IEnumerable<Motion> ParseInput(IEnumerable<string> input) =>
+        input.Select(motion =>
         {
             var row = motion.Split(' ');
 

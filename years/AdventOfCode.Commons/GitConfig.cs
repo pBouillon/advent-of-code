@@ -28,7 +28,8 @@ internal static class GitConfig
         };
 
         using var process = Process.Start(startInfo);
-        if (process is null) return null;
+        if (process is null)
+            return null;
 
         var output = process.StandardOutput.ReadToEndAsync();
         _ = process.StandardError.ReadToEndAsync();
