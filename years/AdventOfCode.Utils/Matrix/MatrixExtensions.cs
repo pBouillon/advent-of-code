@@ -48,7 +48,7 @@ public static class MatrixExtensions
     /// <example>
     /// The following example demonstrates the usage of the ParseMatrix method
     /// <code>
-    /// var inputMatrix = new List&lt;string&gt;
+    /// var inputMatrix = new List<string>
     /// {
     ///     "abc",
     ///     "def"
