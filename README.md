@@ -8,7 +8,7 @@
 
 |                 Year                  |     Solutions      | Earned Stars |
 | :-----------------------------------: | :----------------: | :----------: |
-| [2026](https://adventofcode.com/2026) | [C#](./years/2026) |   **4⭐**    |
+| [2026](https://adventofcode.com/2026) | [C#](./years/2026) |   **6⭐**    |
 | [2025](https://adventofcode.com/2025) | [C#](./years/2025) |   **19⭐**   |
 | [2024](https://adventofcode.com/2024) | [C#](./years/2024) |   **4⭐**    |
 | [2023](https://adventofcode.com/2023) | [C#](./years/2023) |   **17⭐**   |

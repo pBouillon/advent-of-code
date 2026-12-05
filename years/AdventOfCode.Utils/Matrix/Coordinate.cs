@@ -121,5 +121,11 @@ public readonly record struct Coordinate(int X, int Y)
     public long ManhattanDistanceTo(Coordinate coordinate) =>
         Math.Abs((long)coordinate.X - X) + Math.Abs((long)coordinate.Y - Y);
 
+    /// <summary>
+    /// Returns the squared Euclidean distance between this coordinate and another.
+    /// </summary>
+    public long SquaredDistanceTo(Coordinate other) =>
+        (other.X - X) * (other.X - X) + (other.Y - Y) * (other.Y - Y);
+
     public override string ToString() => $"({X}, {Y})";
 }
