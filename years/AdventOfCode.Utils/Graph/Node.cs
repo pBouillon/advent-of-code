@@ -18,7 +18,7 @@ public sealed class Node<TValue>(TValue value)
     /// <summary>
     /// The nodes reachable from this node in one step.
     /// </summary>
-    public List<Node<TValue>> ConnectsTo { get; init; } = [];
+    public HashSet<Node<TValue>> ConnectsTo { get; init; } = [];
 
     /// <summary>
     /// Links this node to the given one, and the given one back to this node.
@@ -38,6 +38,14 @@ public sealed class Node<TValue>(TValue value)
     /// Tells whether this node has no outgoing link.
     /// </summary>
     public bool IsLeaf() => ConnectsTo.Count == 0;
+
+    public void RemoveLinkTo(Node<TValue> node) => ConnectsTo.Remove(node);
+
+    public void RemoveBidirectionalLinkTo(Node<TValue> node)
+    {
+        ConnectsTo.Remove(node);
+        node.ConnectsTo.Remove(this);
+    }
 
     /// <summary>
     /// Returns every reachable node with no outgoing link, this one included.
@@ -68,5 +76,55 @@ public sealed class Node<TValue>(TValue value)
         }
 
         return leaves;
+    }
+
+    public HashSet<Node<TValue>>? BreadthFirstSearchTo(Node<TValue> target)
+    {
+        var discovered = new HashSet<Node<TValue>> { this };
+        var explored = new HashSet<Node<TValue>>();
+
+        var toExplore = new Queue<Node<TValue>>();
+        toExplore.Enqueue(this);
+
+        while (toExplore.TryDequeue(out var node))
+        {
+            if (node == target)
+            {
+                return explored;
+            }
+
+            explored.Add(node);
+
+            foreach (var child in node.ConnectsTo)
+            {
+                if (discovered.Add(child))
+                {
+                    toExplore.Enqueue(child);
+                }
+            }
+        }
+
+        return null;
+    }
+
+    public Dictionary<Node<TValue>, int> DistancesFromThisNode()
+    {
+        var distances = new Dictionary<Node<TValue>, int> { [this] = 0 };
+
+        var toExplore = new Queue<Node<TValue>>();
+        toExplore.Enqueue(this);
+
+        while (toExplore.TryDequeue(out var node))
+        {
+            foreach (var child in node.ConnectsTo)
+            {
+                if (distances.ContainsKey(child))
+                    continue;
+                distances[child] = distances[node] + 1;
+                toExplore.Enqueue(child);
+            }
+        }
+
+        return distances;
     }
 }
