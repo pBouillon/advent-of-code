@@ -56,6 +56,8 @@ public enum Direction
 /// <param name="Y">The row of the position</param>
 public readonly record struct Coordinate(int X, int Y)
 {
+    public static readonly Coordinate Origin = new(0, 0);
+
     /// <summary>
     /// The four diagonal neighbors of this coordinate.
     /// A new array is created on each access.
