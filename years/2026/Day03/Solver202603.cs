@@ -88,8 +88,8 @@ public class Solver202603() : Solver<Forest, long>(year: 2026, day: 03)
 
 public sealed record Forest(HashSet<Coordinate> TreeCoordintates)
 {
-    public int Width => TreeCoordintates.Max(tree => tree.X) + 1;
-    public int Height => TreeCoordintates.Max(tree => tree.Y) + 1;
+    public long Width => TreeCoordintates.Max(tree => tree.X) + 1;
+    public long Height => TreeCoordintates.Max(tree => tree.Y) + 1;
 
     public bool HasTreeAt(Coordinate coordinate) => TreeCoordintates.Contains(coordinate);
 

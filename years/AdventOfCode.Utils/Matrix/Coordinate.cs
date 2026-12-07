@@ -54,7 +54,7 @@ public enum Direction
 /// </summary>
 /// <param name="X">The column of the position</param>
 /// <param name="Y">The row of the position</param>
-public readonly record struct Coordinate(int X, int Y)
+public readonly record struct Coordinate(long X, long Y)
 {
     public static readonly Coordinate Origin = new(0, 0);
 

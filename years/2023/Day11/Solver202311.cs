@@ -26,8 +26,8 @@ public class Image(IDictionary<Coordinate, char> initialImage)
     }
 
     public IDictionary<int, Coordinate> Galaxies { get; init; } = LocateGalaxies(initialImage);
-    public int[] ExpendedRowIndexes { get; init; } = ExtractExpendedRowIndexes(initialImage);
-    public int[] ExpendedColumnIndexes { get; init; } = ExtractExpendedColumnIndexes(initialImage);
+    public long[] ExpendedRowIndexes { get; init; } = ExtractExpendedRowIndexes(initialImage);
+    public long[] ExpendedColumnIndexes { get; init; } = ExtractExpendedColumnIndexes(initialImage);
 
     private static IDictionary<int, Coordinate> LocateGalaxies(
         IDictionary<Coordinate, char> initialImage
@@ -49,14 +49,16 @@ public class Image(IDictionary<Coordinate, char> initialImage)
         return galaxies;
     }
 
-    private static int[] ExtractExpendedRowIndexes(IDictionary<Coordinate, char> initialImage) =>
+    private static long[] ExtractExpendedRowIndexes(IDictionary<Coordinate, char> initialImage) =>
         initialImage
             .GroupBy(coordinate => coordinate.Key.Y)
             .Where(group => group.All(coordinate => coordinate.Value != Pixel.Galaxy))
             .Select(group => group.Key)
             .ToArray();
 
-    private static int[] ExtractExpendedColumnIndexes(IDictionary<Coordinate, char> initialImage) =>
+    private static long[] ExtractExpendedColumnIndexes(
+        IDictionary<Coordinate, char> initialImage
+    ) =>
         initialImage
             .GroupBy(coordinate => coordinate.Key.X)
             .Where(group => group.All(coordinate => coordinate.Value != Pixel.Galaxy))

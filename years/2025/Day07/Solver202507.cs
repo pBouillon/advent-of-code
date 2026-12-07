@@ -87,7 +87,7 @@ public class Solver202507() : Solver<Node<Coordinate>, string>(year: 2025, day: 
             if (isSplittedBeam)
             {
                 ++splittedBeamsCount;
-                current.ConnectsTo.ForEach(toExplore.Push);
+                current.ConnectsTo.ToList().ForEach(toExplore.Push);
             }
         }
 

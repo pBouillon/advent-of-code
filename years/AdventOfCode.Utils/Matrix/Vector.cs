@@ -6,14 +6,14 @@ namespace AdventOfCode.Utils.Matrix;
 /// </summary>
 /// <param name="Dx">The horizontal displacement</param>
 /// <param name="Dy">The vertical displacement</param>
-public readonly record struct Vector(int Dx, int Dy)
+public readonly record struct Vector(long Dx, long Dy)
 {
     public static Vector Between(Coordinate from, Coordinate to) =>
         new(to.X - from.X, to.Y - from.Y);
 
     public Vector Reversed() => new(-Dx, -Dy);
 
-    public long ManhattanLength => Math.Abs((long)Dx) + Math.Abs((long)Dy);
+    public long ManhattanLength => Math.Abs(Dx) + Math.Abs(Dy);
 
     public Coordinate AppliedTo(Coordinate coordinate) =>
         coordinate with
